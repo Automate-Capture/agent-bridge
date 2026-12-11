@@ -1,30 +1,25 @@
+# AgentBridge
+
+AgentBridge is a Python library that converts messages between the formats used by different AI agent frameworks (LangChain tool calls, AutoGPT tasks, event streams) by way of one shared message format.
+
+> **Status:** an experimental implementation from the Research Radar pipeline, installed from source. The repository has unit tests and no recorded benchmarks. The `gateway` module that the package docstring mentions does not exist, and the command-line commands only print messages. Published code alone does not establish independent reproduction or production readiness.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-informational.svg)](https://automate-capture.github.io/agent-bridge/)
+
 <p align="center">
-  <img src="assets/hero.jpg" alt="AgentBridge" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/figures/translate-dark.svg">
+    <img src="docs/assets/figures/translate-light.svg" alt="A LangChain tool call named analyze_document is read by LangChainAdapter.ingest into a CanonicalMessage with intent analyze and a payload of document_id, format and size, then written by AutoGPTAdapter.egress as an AutoGPT task with the same document id, format and size. A ConversationRouter, shown separately, looks up the primary agent and fallbacks for a conversation id." width="820">
+  </picture>
 </p>
 
-<h1 align="center">AgentBridge</h1>
+Agent frameworks each describe a request differently: a LangChain tool call is a `tool_calls` list, an AutoGPT task is a nested `task` object. Connecting two of them normally means writing a converter for that pair. AgentBridge instead gives each framework an *adapter* that reads its format into a `CanonicalMessage` and writes a `CanonicalMessage` back out, so adding a framework means writing one adapter. Around that sit a router that looks up which agent handles a conversation (and which agents to try if it fails), and helpers for protocol choice, duplicate detection, state and a write-ahead log.
 
-<p align="center">
-  <strong>Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.</strong>
-</p>
+"Semantic" here has a narrow meaning: the adapter reads the function name or task shape into one of three intents (`analyze`, `delegate`, `stream_result`), and `CanonicalMessage` checks that the payload has the fields that intent needs. The router does not look at the intent.
 
-<p align="center">
-  <a href="https://github.com/Automate-Capture/agent-bridge"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License Badge"></a>
-  <a href="https://github.com/Automate-Capture/agent-bridge"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python Version Badge"></a>
-  <a href="https://github.com/Automate-Capture/agent-bridge"><img src="https://img.shields.io/badge/Tests-84%20files-green.svg" alt="Test Count Badge"></a>
-</p>
-
----
-
-AgentBridge is a production-grade autonomous gateway designed to solve the critical interoperability challenge in heterogeneous AI ecosystems. It enables seamless, dynamic protocol adaptation and semantic message routing between diverse AI agent architectures.
-
-This system implements a robust MessageTranslationEngine utilizing Abstract Syntax Tree transformation and bidirectional schema mapping. It converts agent-specific formats (like LangChain tool calls or AutoGPT structures) into a canonical intermediate representation, ensuring agents can communicate regardless of their native protocol.
-
----
-
-## Quick Start
-
-Install from source:
+## Install
 
 ```bash
 git clone https://github.com/Automate-Capture/agent-bridge.git
@@ -32,66 +27,66 @@ cd agent-bridge
 pip install -e ".[dev]"
 ```
 
-Ingest a LangChain tool call and translate it to canonical format:
+Python 3.10 or later. The repository is `agent-bridge`; the Python package is **`openclaw_gateway`** and the command is `openclaw-gateway`.
+
+## Try it
+
+Read a LangChain tool call into the canonical format and write it out as an AutoGPT task:
 
 ```python
 import asyncio
 import json
-from openclaw_gateway.adapters.langchain import LangChainAdapter
+
 from openclaw_gateway.adapters.autogpt import AutoGPTAdapter
+from openclaw_gateway.adapters.langchain import LangChainAdapter
+
 
 async def main():
-    # Create protocol adapters
     langchain = LangChainAdapter(agent_id="my_langchain_agent")
     autogpt = AutoGPTAdapter(agent_id="my_autogpt_agent")
 
-    # Ingest a LangChain tool_calls message into canonical format
-    raw_msg = json.dumps({
+    raw = json.dumps({
         "tool_calls": [{
             "id": "call_abc123",
             "function": "analyze_document",
-            "arguments": {
-                "document_id": "doc_001",
-                "format": "pdf",
-                "size": 1048576
-            }
+            "arguments": {"document_id": "doc_001", "format": "pdf", "size": 1048576},
         }]
     }).encode("utf-8")
 
-    canonical = await langchain.ingest(raw_msg)
-    print(f"Intent: {canonical.intent}")        # "analyze"
-    print(f"Payload: {canonical.payload}")       # {"document_id": "doc_001", ...}
+    canonical = await langchain.ingest(raw)
+    print(canonical.intent)    # analyze
+    print(canonical.payload)   # {'document_id': 'doc_001', 'format': 'pdf', 'size': 1048576}
+    print((await autogpt.egress(canonical)).decode())
 
-    # Translate canonical message out to AutoGPT task format
-    autogpt_bytes = await autogpt.egress(canonical)
-    print(f"AutoGPT format: {autogpt_bytes.decode()}")
 
 asyncio.run(main())
 ```
 
-## What Can You Do?
+The last line prints an AutoGPT task such as
+`{"task": {"id": "<uuid>", "description": "doc_001", "format": "pdf", "size": 1048576, "subtasks": []}}`.
+The `id` is a fresh UUID each run. This example was run once against the code in this repository.
 
-### Dynamic Protocol Adaptation
-AgentBridge handles the translation layer between disparate agent communication standards. Each adapter inherits from `ProtocolAdapter` and implements `ingest()` (raw bytes to canonical) and `egress()` (canonical to raw bytes).
+## How it works
+
+**Adapters** subclass `ProtocolAdapter` and implement two async methods: `ingest(raw_message: bytes)` returns a `CanonicalMessage`, and `egress(canonical)` returns bytes. The built-in ones are `LangChainAdapter`, `AutoGPTAdapter` and `EventStreamAdapter`. When a message came from the same framework, the adapter keeps the original (`tool_calls` or the AutoGPT task) in `metadata` and writes it back unchanged on egress.
 
 ```python
 from openclaw_gateway.adapters.base import ProtocolAdapter
 from openclaw_gateway.canonical_message import CanonicalMessage
 
+
 class CustomAdapter(ProtocolAdapter):
     async def ingest(self, raw_message: bytes) -> CanonicalMessage:
-        # Parse your agent's native format into canonical
-        ...
+        ...  # parse your agent's native format
 
     async def egress(self, canonical: CanonicalMessage) -> bytes:
-        # Serialize canonical back to your agent's format
-        ...
+        ...  # write your agent's native format
+
 
 adapter = CustomAdapter(agent_id="my_agent", protocol_name="custom")
 ```
 
-### Semantic Routing
-The `ConversationRouter` routes messages based on pre-registered conversation routes with automatic cycle detection (Tarjan's SCC) and ordered fallback agents.
+**The router** holds routes that you register by conversation id. `get_route` is a dictionary lookup that raises `ValueError` for an unknown conversation. `check_cycle` uses Tarjan's strongly connected components algorithm to say whether a new delegation (agent A hands work to agent B) would create a loop.
 
 ```python
 from openclaw_gateway.router import ConversationRouter
@@ -102,82 +97,59 @@ router.register_route(
     primary_agent="analyzer",
     fallback_agents=["backup_analyzer"],
     protocol="langchain",
-    timeout_ms=30000
+    timeout_ms=30000,
 )
 
-result = router.get_route("conv_123", intent="analyze")
-print(f"Route to: {result.primary}, fallbacks: {result.fallbacks}")
+route = router.get_route("conv_123", intent="analyze")
+print(route.primary, route.fallbacks)             # analyzer ['backup_analyzer']
+print(route.next_fallback("analyzer"))             # backup_analyzer
+print(router.check_cycle("conv_123", "a", "b"))    # False
 ```
 
-## Architecture
+Nothing in the repository connects these parts into a running server: there is no `Gateway` class, and the router does not call the adapters.
 
-The system is structured around a central **Canonical Message** format. Adapters (e.g., `LangChainAdapter`) sit at the edges, responsible for translating between the external agent protocol and the internal canonical format. The core logic resides in the `MessageTranslationEngine`, which manages the bidirectional schema mapping tables.
+## Reference
 
-```mermaid
-graph TD
-    A[External Agent 1 (LangChain)] -->|Protocol A| B(Adapter Layer);
-    C[External Agent 2 (AutoGPT)] -->|Protocol B| B;
-    B --> D{MessageTranslationEngine};
-    D --> E[Canonical Message Representation];
-    E --> F{Semantic Router};
-    F --> G[Target Agent];
-```
+### `CanonicalMessage` (`openclaw_gateway/canonical_message.py`)
 
-## API Reference
+A Pydantic model. Timestamps are Unix floats, written out as ISO-8601 strings in JSON. `message_id` must be a UUID version 4.
 
-**`openclaw_gateway.canonical_message.CanonicalMessage`**
-Pydantic model for the standardized message format. All timestamps are unix floats internally, serialized to ISO-8601 for JSON. Message IDs must be UUID-v4. Critical payload fields are validated per intent type (`analyze`, `delegate`, `stream_result`).
+| Field | Values |
+|---|---|
+| `message_id` | UUID-v4 string |
+| `source_agent_id` | the agent that sent it |
+| `conversation_id` | conversation identifier |
+| `message_type` | `request`, `response` or `state_update` |
+| `intent` | `analyze`, `delegate` or `stream_result` |
+| `payload` | dict; required keys depend on the intent (below) |
+| `metadata` | dict; `protocol_source`, `conversation_chain` and `vector_clock` are filled in if missing |
 
-```python
-CanonicalMessage(
-    message_id="...",           # UUID-v4 string
-    source_agent_id="...",      # originating agent
-    conversation_id="...",      # hierarchical conversation ID
-    message_type="request",     # "request" | "response" | "state_update"
-    intent="analyze",           # "analyze" | "delegate" | "stream_result"
-    payload={...},              # intent-specific data (validated)
-    metadata={...},             # protocol_source, conversation_chain, vector_clock
-)
-```
+Required payload keys: `analyze` needs `document_id`, `format`, `size`; `delegate` needs `target_agent`, `task_description`, `deadline`; `stream_result` needs `chunk_index`, `total_chunks`, `data`.
 
-**`openclaw_gateway.adapters.base.ProtocolAdapter`**
-Abstract base class for all protocol adapters. Requires `agent_id` and `protocol_name` at init.
+### Modules
 
-| Method | Signature | Description |
-|--------|-----------|-------------|
-| `ingest` | `async (raw_message: bytes) -> CanonicalMessage` | Parse agent-native format to canonical |
-| `egress` | `async (canonical: CanonicalMessage) -> bytes` | Serialize canonical to agent-native format |
+| Module | What it provides |
+|---|---|
+| `adapters/base.py` | `ProtocolAdapter`, the base class |
+| `adapters/langchain.py`, `autogpt.py`, `event_stream.py` | the three adapters |
+| `router.py` | `ConversationRouter`, `RouteConfig`, `RouteResult` |
+| `negotiation.py` | `ProtocolNegotiationManager`, `AgentCapabilities`: pick a protocol from what two agents support |
+| `semantic_preserver.py` | `SemanticContextPreserver`: checks that a transformed message still has its intent's required fields |
+| `deduplication.py` | `DeduplicationTracker`: remembers processed message ids per conversation |
+| `state_coordinator.py` | `StateCoordinator`: per-conversation key-value state with vector clocks, last-write-wins |
+| `context_manager.py` | `ConversationContextManager`: conversation contexts and delegation chains |
+| `wal.py` | `WAL`: a JSON-lines write-ahead log used by the three above |
+| `errors.py` | error classes |
+| `cli.py` | `openclaw-gateway` (Typer): `register`, `start`, `status`, `submit` are placeholders with `TODO` bodies; only `version` does anything |
 
-Built-in adapters: `LangChainAdapter`, `AutoGPTAdapter`, `EventStreamAdapter`
+### Tests and docs
 
-**`openclaw_gateway.router.ConversationRouter`**
-Message router with Tarjan's SCC cycle detection and topological sort.
+`tests/` holds pytest tests for the adapters, router, canonical message and the helper modules; run them with `pytest` after installing. The [documentation site](https://automate-capture.github.io/agent-bridge/) describes some things the code does not contain (for example an AST-based "message translation engine"); where it differs from the code, trust the code.
 
-| Method | Description |
-|--------|-------------|
-| `register_route(conversation_id, primary_agent, fallback_agents, ...)` | Register static route |
-| `get_route(conversation_id, intent) -> RouteResult` | Lookup route (O(1)) |
-| `check_cycle(conversation_id, from_agent, to_agent) -> bool` | Detect circular delegations |
-| `topological_sort() -> List[str]` | Order agents by dependency |
+## Paper
 
-**`openclaw_gateway.cli`**
-Typer-based CLI. Usage: `openclaw-gateway --help`
+The repository includes a short paper by the project author, [`paper/AgentBridge-Young2026.pdf`](paper/AgentBridge-Young2026.pdf) (LaTeX source in `paper/main.tex`). It describes this project's design rather than an earlier published method, and its own results section reports only a proof of concept on synthetic messages. No performance figures are recorded in the repository.
 
-## Research Background
+## Contributing and licence
 
-This work draws inspiration from research in distributed systems and heterogeneous computing, specifically concerning middleware design for complex, evolving agentic workflows. The concept of a canonical message bus is rooted in established patterns for microservice communication, adapted here for the unique challenges of AI agent state and protocol variance.
-
-## Testing
-
-The project maintains comprehensive test coverage, with **84 test files** ensuring the stability of the translation and routing logic across various adapter implementations.
-
-## Contributing
-
-We welcome contributions! Please refer to the contribution guidelines in the repository for details on submitting pull requests, reporting bugs, and suggesting features.
-
-## Citation
-
-This project is inspired by foundational work in multi-agent systems and protocol negotiation. Further reading on agent interoperability is recommended.
-
-## License
-The AgentBridge project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licence: [LICENSE](LICENSE).
