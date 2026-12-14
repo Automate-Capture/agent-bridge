@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.">
+        <meta name="description" content="Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentbridge-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -623,88 +623,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-modules" class="md-nav__link">
+  <a href="#canonical_message" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Modules
+        canonical_message
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Core Modules">
+    <nav class="md-nav" aria-label="canonical_message">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#openclaw_gatewaycanonical_message" class="md-nav__link">
+  <a href="#canonicalmessage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        openclaw_gateway.canonical_message
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayerrors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.errors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadaptersbase" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters.base
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadapterslangchain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters.langchain
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadapters-general" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters (General)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewaymessagetranslationengine-conceptualcore-logic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.MessageTranslationEngine (Conceptual/Core Logic)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewaycli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.cli
+        CanonicalMessage
       
     </span>
   </a>
@@ -717,10 +651,82 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#system-overview-diagram-conceptual-flow" class="md-nav__link">
+  <a href="#adapters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview Diagram (Conceptual Flow)
+        adapters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="adapters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protocoladapter-adaptersbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProtocolAdapter (adapters.base)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#langchainadapter-autogptadapter-eventstreamadapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LangChainAdapter, AutoGPTAdapter, EventStreamAdapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        router
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helper-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Helper modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
       
     </span>
   </a>
@@ -816,88 +822,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-modules" class="md-nav__link">
+  <a href="#canonical_message" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Modules
+        canonical_message
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Core Modules">
+    <nav class="md-nav" aria-label="canonical_message">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#openclaw_gatewaycanonical_message" class="md-nav__link">
+  <a href="#canonicalmessage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        openclaw_gateway.canonical_message
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayerrors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.errors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadaptersbase" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters.base
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadapterslangchain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters.langchain
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewayadapters-general" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.adapters (General)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewaymessagetranslationengine-conceptualcore-logic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.MessageTranslationEngine (Conceptual/Core Logic)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#openclaw_gatewaycli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        openclaw_gateway.cli
+        CanonicalMessage
       
     </span>
   </a>
@@ -910,10 +850,82 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#system-overview-diagram-conceptual-flow" class="md-nav__link">
+  <a href="#adapters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview Diagram (Conceptual Flow)
+        adapters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="adapters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protocoladapter-adaptersbase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProtocolAdapter (adapters.base)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#langchainadapter-autogptadapter-eventstreamadapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LangChainAdapter, AutoGPTAdapter, EventStreamAdapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        router
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helper-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Helper modules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
       
     </span>
   </a>
@@ -940,159 +952,203 @@
   
 
 
-<h1 id="agentbridge-api-reference">AgentBridge API Reference<a class="headerlink" href="#agentbridge-api-reference" title="Permanent link">&para;</a></h1>
-<p>AgentBridge is a production-grade autonomous agent gateway system designed to enable dynamic protocol adaptation and semantic message routing between heterogeneous AI agent architectures. It facilitates distributed state coordination and robust failure recovery.</p>
-<hr />
-<h2 id="core-modules">Core Modules<a class="headerlink" href="#core-modules" title="Permanent link">&para;</a></h2>
-<h3 id="openclaw_gatewaycanonical_message"><code>openclaw_gateway.canonical_message</code><a class="headerlink" href="#openclaw_gatewaycanonical_message" title="Permanent link">&para;</a></h3>
-<p>This module defines the standardized, canonical message format used across the entire AgentBridge system, ensuring interoperability between different agent protocols.</p>
-<p><strong>Key Classes/Functions:</strong></p>
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>All names below are in the <code>openclaw_gateway</code> package. Signatures are taken from the source.</p>
+<h2 id="canonical_message"><code>canonical_message</code><a class="headerlink" href="#canonical_message" title="Permanent link">&para;</a></h2>
+<h3 id="canonicalmessage"><code>CanonicalMessage</code><a class="headerlink" href="#canonicalmessage" title="Permanent link">&para;</a></h3>
+<p>A Pydantic model. Timestamps are Unix floats, written as ISO-8601 strings in JSON.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>message_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">UUID version 4; anything else is rejected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>source_agent_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">the agent that sent the message</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>conversation_id</code></td>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">conversation identifier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>message_type</code></td>
+<td style="text-align: left;"><code>"request"</code>, <code>"response"</code> or <code>"state_update"</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>intent</code></td>
+<td style="text-align: left;"><code>"analyze"</code>, <code>"delegate"</code> or <code>"stream_result"</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>payload</code></td>
+<td style="text-align: left;"><code>dict</code></td>
+<td style="text-align: left;">required keys depend on the intent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>metadata</code></td>
+<td style="text-align: left;"><code>dict</code></td>
+<td style="text-align: left;"><code>protocol_source</code>, <code>conversation_chain</code> and <code>vector_clock</code> are filled in if missing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timestamp_utc</code></td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">defaults to the current time</td>
+</tr>
+</tbody>
+</table>
+<p>Required payload keys: <code>analyze</code> needs <code>document_id</code>, <code>format</code>, <code>size</code>; <code>delegate</code> needs <code>target_agent</code>, <code>task_description</code>, <code>deadline</code>; <code>stream_result</code> needs <code>chunk_index</code>, <code>total_chunks</code>, <code>data</code>. A payload missing one fails validation.</p>
+<h2 id="adapters"><code>adapters</code><a class="headerlink" href="#adapters" title="Permanent link">&para;</a></h2>
+<h3 id="protocoladapter-adaptersbase"><code>ProtocolAdapter</code> (<code>adapters.base</code>)<a class="headerlink" href="#protocoladapter-adaptersbase" title="Permanent link">&para;</a></h3>
+<p>Abstract base class. <code>ProtocolAdapter(agent_id: str, protocol_name: str)</code>; both must be non-empty or <code>ValueError</code> is raised. Subclasses implement:</p>
 <ul>
-<li><strong><code>CanonicalMessage</code> (Class)</strong><ul>
-<li><strong>Signature:</strong> <code>CanonicalMessage(sender_id: str, recipient_id: str, message_type: str, payload: dict, metadata: dict = None)</code></li>
-<li><strong>Description:</strong> Represents the standardized message structure. It encapsulates all necessary information (sender, recipient, type, and content) in a format agnostic to the underlying agent implementation.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.canonical_message</span><span class="w"> </span><span class="kn">import</span> <span class="n">CanonicalMessage</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">msg</span> <span class="o">=</span> <span class="n">CanonicalMessage</span><span class="p">(</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">sender_id</span><span class="o">=</span><span class="s2">&quot;AgentA&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">recipient_id</span><span class="o">=</span><span class="s2">&quot;AgentB&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">message_type</span><span class="o">=</span><span class="s2">&quot;TOOL_CALL&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;tool_name&quot;</span><span class="p">:</span> <span class="s2">&quot;search&quot;</span><span class="p">,</span> <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="s2">&quot;latest news&quot;</span><span class="p">}},</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;timestamp&quot;</span><span class="p">:</span> <span class="s2">&quot;2023-10-27T10:00:00Z&quot;</span><span class="p">}</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
-</code></pre></div></li>
+<li><code>async ingest(raw_message: bytes) -&gt; CanonicalMessage</code></li>
+<li><code>async egress(canonical: CanonicalMessage) -&gt; bytes</code></li>
 </ul>
-</li>
-</ul>
-<h3 id="openclaw_gatewayerrors"><code>openclaw_gateway.errors</code><a class="headerlink" href="#openclaw_gatewayerrors" title="Permanent link">&para;</a></h3>
-<p>This module centralizes custom exceptions used throughout the gateway for standardized error handling, particularly during protocol translation and routing failures.</p>
-<p><strong>Key Classes/Functions:</strong></p>
+<p>Properties: <code>agent_id</code>, <code>protocol_name</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolAdapter</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.canonical_message</span><span class="w"> </span><span class="kn">import</span> <span class="n">CanonicalMessage</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">CustomAdapter</span><span class="p">(</span><span class="n">ProtocolAdapter</span><span class="p">):</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">ingest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_message</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CanonicalMessage</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="o">...</span>  <span class="c1"># parse your agent's native format</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">egress</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">canonical</span><span class="p">:</span> <span class="n">CanonicalMessage</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="o">...</span>  <span class="c1"># write your agent's native format</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">adapter</span> <span class="o">=</span> <span class="n">CustomAdapter</span><span class="p">(</span><span class="n">agent_id</span><span class="o">=</span><span class="s2">"my_agent"</span><span class="p">,</span> <span class="n">protocol_name</span><span class="o">=</span><span class="s2">"custom"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="langchainadapter-autogptadapter-eventstreamadapter"><code>LangChainAdapter</code>, <code>AutoGPTAdapter</code>, <code>EventStreamAdapter</code><a class="headerlink" href="#langchainadapter-autogptadapter-eventstreamadapter" title="Permanent link">&para;</a></h3>
+<p>Each takes <code>agent_id</code> (default <code>"langchain_agent"</code>, <code>"autogpt_agent"</code>, <code>"event_stream_agent"</code>) and implements <code>ingest</code> and <code>egress</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Adapter</th>
+<th style="text-align: left;">Reads</th>
+<th style="text-align: left;">Intent it produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LangChainAdapter</code></td>
+<td style="text-align: left;"><code>{"tool_calls": [{"id", "function", "arguments"}]}</code></td>
+<td style="text-align: left;">from the function name</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AutoGPTAdapter</code></td>
+<td style="text-align: left;"><code>{"task": {"id", "description", "subtasks"}}</code></td>
+<td style="text-align: left;">from the task shape</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EventStreamAdapter</code></td>
+<td style="text-align: left;"><code>{"event", "chunk_index", "total_chunks", "data"}</code></td>
+<td style="text-align: left;"><code>stream_result</code></td>
+</tr>
+</tbody>
+</table>
+<p>Input that does not parse or lacks a required field raises <code>ValueError</code>.</p>
+<h2 id="router"><code>router</code><a class="headerlink" href="#router" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>GatewayError</code> (Base Exception)</strong><ul>
-<li><strong>Signature:</strong> <code>class GatewayError(Exception): ...</code></li>
-<li><strong>Description:</strong> The base exception class for all AgentBridge operational errors.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="c1"># ... gateway operation ...</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">except</span> <span class="n">GatewayError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A gateway-specific error occurred: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-</li>
-<li><strong><code>ProtocolMismatchError</code> (Exception)</strong><ul>
-<li><strong>Signature:</strong> <code>class ProtocolMismatchError(GatewayError): ...</code></li>
-<li><strong>Description:</strong> Raised when a message cannot be successfully translated between the source and target agent protocols.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">raise</span> <span class="n">ProtocolMismatchError</span><span class="p">(</span><span class="s2">&quot;Cannot map LangChain ToolCall to AutoGPT Command structure.&quot;</span><span class="p">)</span>
-</code></pre></div></li>
+<li><code>RouteConfig(primary_agent, fallback_agents=[], protocol="langchain", timeout_ms=30000)</code></li>
+<li><code>RouteResult</code>: <code>primary</code>, <code>fallbacks</code>, <code>protocol</code>, <code>timeout_ms</code>, <code>conversation_id</code>, and <code>next_fallback(failed_agent) -&gt; Optional[str]</code>.</li>
+<li><code>ConversationRouter(context_manager=None)</code>:<ul>
+<li><code>register_route(conversation_id, primary_agent, fallback_agents, protocol="langchain", timeout_ms=30000)</code></li>
+<li><code>get_route(conversation_id, intent) -&gt; RouteResult</code>: a dictionary lookup; <code>ValueError</code> for an unknown conversation. The intent is not used to choose the route.</li>
+<li><code>check_cycle(conversation_id, from_agent, to_agent) -&gt; bool</code>: whether adding the delegation would create a cycle (Tarjan's strongly connected components).</li>
+<li><code>add_delegation(conversation_id, from_agent, to_agent)</code> and <code>topological_sort()</code>.</li>
 </ul>
 </li>
 </ul>
-<h3 id="openclaw_gatewayadaptersbase"><code>openclaw_gateway.adapters.base</code><a class="headerlink" href="#openclaw_gatewayadaptersbase" title="Permanent link">&para;</a></h3>
-<p>This module defines the abstract interface that all specific protocol adapters must implement. This enforces a contract for message translation and interaction with heterogeneous agent systems.</p>
-<p><strong>Key Classes/Functions:</strong></p>
-<ul>
-<li><strong><code>BaseAdapter</code> (Abstract Class)</strong><ul>
-<li><strong>Signature:</strong> <code>class BaseAdapter(ABC): ...</code></li>
-<li><strong>Description:</strong> Defines the required methods for any protocol adapter: <code>to_canonical</code>, <code>from_canonical</code>, and potentially <code>send_message</code>.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>to_canonical(native_message: Any) -&gt; CanonicalMessage</code>: Converts a native agent message format into the system's canonical format.</li>
-<li><code>from_canonical(canonical_message: CanonicalMessage) -&gt; Any</code>: Converts a canonical message back into the format expected by the specific agent.</li>
-</ul>
-</li>
-<li><strong>Example Usage (Conceptual):</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseAdapter</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyCustomAdapter</span><span class="p">(</span><span class="n">BaseAdapter</span><span class="p">):</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_canonical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_msg</span><span class="p">):</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="c1"># Implementation to map native_msg to CanonicalMessage</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="k">pass</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="openclaw_gatewayadapterslangchain"><code>openclaw_gateway.adapters.langchain</code><a class="headerlink" href="#openclaw_gatewayadapterslangchain" title="Permanent link">&para;</a></h3>
-<p>This module provides the concrete implementation for interfacing with agents utilizing the LangChain framework. It handles the translation between LangChain-specific structures (e.g., <code>ToolCall</code> objects) and the canonical format.</p>
-<p><strong>Key Classes/Functions:</strong></p>
-<ul>
-<li><strong><code>LangChainAdapter</code> (Class)</strong><ul>
-<li><strong>Signature:</strong> <code>LangChainAdapter(config: dict)</code></li>
-<li><strong>Description:</strong> Implements <code>BaseAdapter</code> specifically for LangChain agents. It manages the mapping logic for LangChain's internal message structures.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>to_canonical(langchain_message: dict) -&gt; CanonicalMessage</code>: Converts a LangChain message structure into <code>CanonicalMessage</code>.</li>
-<li><code>from_canonical(canonical_message: CanonicalMessage) -&gt; dict</code>: Converts a <code>CanonicalMessage</code> into a format consumable by a LangChain agent.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.langchain</span><span class="w"> </span><span class="kn">import</span> <span class="n">LangChainAdapter</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">adapter</span> <span class="o">=</span> <span class="n">LangChainAdapter</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;api_key&quot;</span><span class="p">:</span> <span class="s2">&quot;...&quot;</span><span class="p">})</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Assume &#39;lc_tool_call&#39; is a structure from a LangChain agent</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">canonical</span> <span class="o">=</span> <span class="n">adapter</span><span class="o">.</span><span class="n">to_canonical</span><span class="p">(</span><span class="n">lc_tool_call</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="openclaw_gatewayadapters-general"><code>openclaw_gateway.adapters</code> (General)<a class="headerlink" href="#openclaw_gatewayadapters-general" title="Permanent link">&para;</a></h3>
-<p>This directory houses various specialized adapters (e.g., <code>AutoGPTAdapter</code>, <code>VectorContextAdapter</code>) that implement the <code>BaseAdapter</code> interface for different agent architectures.</p>
-<p><strong>Key Classes/Functions:</strong></p>
-<ul>
-<li><strong><code>AutoGPTAdapter</code> (Conceptual Class)</strong><ul>
-<li><strong>Signature:</strong> <code>AutoGPTAdapter(config: dict)</code></li>
-<li><strong>Description:</strong> Adapts messages between the AgentBridge canonical format and the specific command structures used by AutoGPT-like agents.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.auto_gpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoGPTAdapter</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">adapter</span> <span class="o">=</span> <span class="n">AutoGPTAdapter</span><span class="p">()</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># ... use adapter methods ...</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="openclaw_gatewaymessagetranslationengine-conceptualcore-logic"><code>openclaw_gateway.MessageTranslationEngine</code> (Conceptual/Core Logic)<a class="headerlink" href="#openclaw_gatewaymessagetranslationengine-conceptualcore-logic" title="Permanent link">&para;</a></h3>
-<p>This module is the heart of the semantic routing and protocol adaptation. It utilizes AST transformation and bidirectional schema mapping tables to ensure accurate message conversion.</p>
-<p><strong>Key Classes/Functions:</strong></p>
-<ul>
-<li><strong><code>MessageTranslationEngine</code> (Class)</strong><ul>
-<li><strong>Signature:</strong> <code>MessageTranslationEngine(schema_map: dict, ast_transformer: ASTTransformer)</code></li>
-<li><strong>Description:</strong> Manages the translation pipeline. It uses pre-defined bidirectional schema maps to guide AST transformations, converting complex, agent-specific message structures (like LangChain tool calls or vector context queries) into the canonical format and vice-versa.</li>
-<li><strong>Methods:</strong><ul>
-<li><code>translate_to_canonical(native_message: Any, source_adapter: BaseAdapter) -&gt; CanonicalMessage</code>: Performs the translation from any native format to the standard.</li>
-<li><code>translate_from_canonical(canonical_message: CanonicalMessage, target_adapter: BaseAdapter) -&gt; Any</code>: Performs the translation from the standard format to the target agent's native format.</li>
-</ul>
-</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.MessageTranslationEngine</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageTranslationEngine</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># Assume schema_map and transformer are initialized</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">engine</span> <span class="o">=</span> <span class="n">MessageTranslationEngine</span><span class="p">(</span><span class="n">schema_map</span><span class="p">,</span> <span class="n">transformer</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Translate a complex LangChain structure to canonical</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">canonical_msg</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">translate_to_canonical</span><span class="p">(</span><span class="n">lc_input</span><span class="p">,</span> <span class="n">langchain_adapter</span><span class="p">)</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># Translate canonical back to AutoGPT format</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">auto_gpt_msg</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">translate_from_canonical</span><span class="p">(</span><span class="n">canonical_msg</span><span class="p">,</span> <span class="n">auto_gpt_adapter</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="openclaw_gatewaycli"><code>openclaw_gateway.cli</code><a class="headerlink" href="#openclaw_gatewaycli" title="Permanent link">&para;</a></h3>
-<p>This module provides the command-line interface for interacting with the gateway, useful for testing, debugging, and running simple routing tasks without a full service deployment.</p>
-<p><strong>Key Classes/Functions:</strong></p>
-<ul>
-<li><strong><code>run_gateway_cli</code> (Function)</strong><ul>
-<li><strong>Signature:</strong> <code>run_gateway_cli(args: list)</code></li>
-<li><strong>Description:</strong> Entry point for the command-line interface. Allows users to simulate message routing, check adapter compatibility, or run diagnostic tests.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Example CLI invocation</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python<span class="w"> </span>-m<span class="w"> </span>openclaw_gateway.cli<span class="w"> </span>--route<span class="w"> </span>AgentA<span class="w"> </span>--target<span class="w"> </span>AgentB<span class="w"> </span>--message<span class="w"> </span><span class="s1">&#39;{&quot;type&quot;: &quot;PING&quot;}&#39;</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<hr />
-<h2 id="system-overview-diagram-conceptual-flow">System Overview Diagram (Conceptual Flow)<a class="headerlink" href="#system-overview-diagram-conceptual-flow" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Agent $\rightarrow$ Gateway:</strong> Agent sends native message $\rightarrow$ <strong>Adapter</strong> (<code>to_canonical</code>) $\rightarrow$ <strong><code>CanonicalMessage</code></strong>.</li>
-<li><strong>Gateway Core:</strong> <strong><code>MessageTranslationEngine</code></strong> routes the <code>CanonicalMessage</code> based on routing rules.</li>
-<li><strong>Gateway $\rightarrow$ Agent:</strong> <strong><code>CanonicalMessage</code></strong> $\rightarrow$ <strong><code>MessageTranslationEngine</code></strong> (<code>translate_from_canonical</code>) $\rightarrow$ <strong>Adapter</strong> (<code>from_canonical</code>) $\rightarrow$ Native Message $\rightarrow$ Agent.</li>
-</ol>
+<h2 id="helper-modules">Helper modules<a class="headerlink" href="#helper-modules" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Class</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ProtocolNegotiationManager</code>, <code>AgentCapabilities(agent_id, supported_protocols)</code></td>
+<td style="text-align: left;"><code>negotiation</code></td>
+<td style="text-align: left;"><code>register_capabilities</code>, <code>select_protocol(source_agent_id, target_agent_id, preferred_protocol=None) -&gt; str</code>, <code>get_compatibility_score</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SemanticContextPreserver</code></td>
+<td style="text-align: left;"><code>semantic_preserver</code></td>
+<td style="text-align: left;"><code>validate(original, transformed) -&gt; bool</code>, <code>compute_confidence</code>, <code>extract_intent</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DeduplicationTracker</code></td>
+<td style="text-align: left;"><code>deduplication</code></td>
+<td style="text-align: left;"><code>is_duplicate</code>, <code>mark_processed</code>, <code>get_processed_count</code>, <code>clear_conversation</code>, <code>recover_from_wal</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>StateCoordinator(wal_path=...)</code></td>
+<td style="text-align: left;"><code>state_coordinator</code></td>
+<td style="text-align: left;"><code>set(conversation_id, key, value, agent_id, vector_clock=None)</code>, <code>get</code>, <code>get_vector_clock</code>, <code>subscribe</code>, <code>recover_from_wal</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ConversationContextManager(max_conversations=1000, wal_path=...)</code></td>
+<td style="text-align: left;"><code>context_manager</code></td>
+<td style="text-align: left;"><code>create_context</code>, <code>get_context</code>, <code>add_to_chain</code>, <code>remove_from_chain</code>, <code>update_status</code>, <code>update_state_snapshot</code>, <code>recover_from_wal</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WAL(wal_path=...)</code></td>
+<td style="text-align: left;"><code>wal</code></td>
+<td style="text-align: left;"><code>write</code>, <code>read_all</code>, <code>clear</code>, <code>get_entries_for_component</code></td>
+</tr>
+</tbody>
+</table>
+<p>The default <code>wal_path</code> is <code>/var/lib/openclaw/gateway.wal</code>; pass a path you can write to.</p>
+<h2 id="errors"><code>errors</code><a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<p><code>OpenclawError</code> is the base class. Subclasses: <code>AdapterError</code>, <code>RoutingError</code>, <code>CycleDetectedError</code> (a <code>RoutingError</code>), <code>TimeoutError</code>, <code>ValidationError</code>, <code>DuplicateMessageError</code>. The classes are defined and exported, but no module in the package raises them yet.</p>
+<h2 id="cli"><code>cli</code><a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
+<p>The <code>openclaw-gateway</code> command (a Typer app, <code>openclaw_gateway.cli:app</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>version</code> (also <code>--version</code>)</td>
+<td style="text-align: left;">prints <code>openclaw-gateway 0.1.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>register --agent-id --protocol --endpoint</code></td>
+<td style="text-align: left;">prints one line; <code>TODO</code> in the code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>start [--port] [--config] [--log-level]</code></td>
+<td style="text-align: left;">prints one line; <code>TODO</code> in the code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status --conversation-id</code></td>
+<td style="text-align: left;">prints one line; <code>TODO</code> in the code</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>submit --workflow-file [--gateway-url]</code></td>
+<td style="text-align: left;">prints one line; <code>TODO</code> in the code</td>
+</tr>
+</tbody>
+</table>
 
 
 

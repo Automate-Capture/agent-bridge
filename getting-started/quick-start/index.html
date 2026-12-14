@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.">
+        <meta name="description" content="Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agentbridge-quick-start-guide" class="md-skip">
+        <a href="#quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -566,10 +566,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#convert-a-message-between-two-formats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Convert a message between two formats
       
     </span>
   </a>
@@ -577,10 +577,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#read-an-event-stream-chunk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Read an event-stream chunk
       
     </span>
   </a>
@@ -588,10 +588,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#look-up-a-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Look up a route
       
     </span>
   </a>
@@ -599,60 +599,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
+  <a href="#the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🛠️ Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-basic-langchain-message-translation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Basic LangChain Message Translation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-routing-and-handling-errors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Routing and Handling Errors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-command-line-interface-cli-interaction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Command Line Interface (CLI) Interaction
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📚 Module Reference
+        The command line
       
     </span>
   </a>
@@ -810,10 +760,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#convert-a-message-between-two-formats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Convert a message between two formats
       
     </span>
   </a>
@@ -821,10 +771,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#read-an-event-stream-chunk" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Read an event-stream chunk
       
     </span>
   </a>
@@ -832,10 +782,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-concepts" class="md-nav__link">
+  <a href="#look-up-a-route" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Concepts
+        Look up a route
       
     </span>
   </a>
@@ -843,60 +793,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
+  <a href="#the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Usage Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="🛠️ Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-basic-langchain-message-translation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Basic LangChain Message Translation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-routing-and-handling-errors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Routing and Handling Errors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-command-line-interface-cli-interaction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Command Line Interface (CLI) Interaction
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📚 Module Reference
+        The command line
       
     </span>
   </a>
@@ -923,140 +823,81 @@
   
 
 
-<h1 id="agentbridge-quick-start-guide">🚀 AgentBridge Quick Start Guide<a class="headerlink" href="#agentbridge-quick-start-guide" title="Permanent link">&para;</a></h1>
-<p>AgentBridge is a powerful framework designed to build production-grade, autonomous agent gateway systems. It enables seamless, dynamic protocol adaptation and semantic message routing between diverse AI agent architectures, handling distributed state coordination and robust failure recovery.</p>
-<p>This guide will get you up and running with the core components, focusing on the <code>openclaw_gateway</code> module.</p>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<p>Before you begin, ensure you have Python (3.8+) installed.</p>
-<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<p>Since AgentBridge is distributed via a package structure, the recommended way to install it for development or use is via pip, assuming you are in the root directory containing <code>setup.py</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Install the package in editable mode for development</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>This page converts a LangChain tool call into an AutoGPT task and looks up a route. Install the package first (<a href="../installation/">Installation</a>).</p>
+<h2 id="convert-a-message-between-two-formats">Convert a message between two formats<a class="headerlink" href="#convert-a-message-between-two-formats" title="Permanent link">&para;</a></h2>
+<p>An adapter's <code>ingest</code> reads its framework's JSON into a <code>CanonicalMessage</code>; <code>egress</code> writes a <code>CanonicalMessage</code> into its framework's JSON. Both are <code>async</code> and work on <code>bytes</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.autogpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoGPTAdapter</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.langchain</span><span class="w"> </span><span class="kn">import</span> <span class="n">LangChainAdapter</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">langchain</span> <span class="o">=</span> <span class="n">LangChainAdapter</span><span class="p">(</span><span class="n">agent_id</span><span class="o">=</span><span class="s2">"my_langchain_agent"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">autogpt</span> <span class="o">=</span> <span class="n">AutoGPTAdapter</span><span class="p">(</span><span class="n">agent_id</span><span class="o">=</span><span class="s2">"my_autogpt_agent"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="s2">"tool_calls"</span><span class="p">:</span> <span class="p">[{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"call_abc123"</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>            <span class="s2">"function"</span><span class="p">:</span> <span class="s2">"analyze_document"</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>            <span class="s2">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"document_id"</span><span class="p">:</span> <span class="s2">"doc_001"</span><span class="p">,</span> <span class="s2">"format"</span><span class="p">:</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="mi">1048576</span><span class="p">},</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        <span class="p">}]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">canonical</span> <span class="o">=</span> <span class="k">await</span> <span class="n">langchain</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">intent</span><span class="p">)</span>    <span class="c1"># analyze</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">canonical</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span>   <span class="c1"># {'document_id': 'doc_001', 'format': 'pdf', 'size': 1048576}</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="nb">print</span><span class="p">((</span><span class="k">await</span> <span class="n">autogpt</span><span class="o">.</span><span class="n">egress</span><span class="p">(</span><span class="n">canonical</span><span class="p">))</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
-<h2 id="core-concepts">Core Concepts<a class="headerlink" href="#core-concepts" title="Permanent link">&para;</a></h2>
-<p>The heart of AgentBridge lies in its ability to act as a universal translator and router.</p>
-<ol>
-<li><strong>Canonical Message:</strong> All communication flows through the <code>CanonicalMessage</code> format (<code>openclaw_gateway.canonical_message</code>). This standardized structure decouples the gateway from the specific protocols of the connected agents.</li>
-<li><strong>Adapters:</strong> Specific implementations handle the translation between the canonical format and agent-specific formats (e.g., LangChain, AutoGPT). The <code>LangChainAdapter</code> (<code>openclaw_gateway.adapters.langchain</code>) is the primary implementation for LangChain integration.</li>
-<li><strong>Message Translation Engine:</strong> This engine (conceptually implemented via AST transformation and schema mapping) ensures that a request formatted for Agent A can be correctly interpreted and executed by Agent B, regardless of their native syntax.</li>
-</ol>
-<h2 id="usage-examples">🛠️ Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
-<p>Here are a few examples demonstrating how to utilize the gateway components.</p>
-<h3 id="example-1-basic-langchain-message-translation">Example 1: Basic LangChain Message Translation<a class="headerlink" href="#example-1-basic-langchain-message-translation" title="Permanent link">&para;</a></h3>
-<p>This example shows how to initialize the LangChain adapter and translate a canonical request into a format suitable for a LangChain agent.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.canonical_message</span><span class="w"> </span><span class="kn">import</span> <span class="n">CanonicalMessage</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.langchain</span><span class="w"> </span><span class="kn">import</span> <span class="n">LangChainAdapter</span>
+<p>The last line prints an AutoGPT task such as <code>{"task": {"id": "&lt;uuid&gt;", "description": "doc_001", "format": "pdf", "size": 1048576, "subtasks": []}}</code>. The <code>id</code> is a new UUID on each run.</p>
+<p>Input that does not match the adapter's format raises <code>ValueError</code>.</p>
+<h2 id="read-an-event-stream-chunk">Read an event-stream chunk<a class="headerlink" href="#read-an-event-stream-chunk" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 1. Initialize the Adapter</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">langchain_adapter</span> <span class="o">=</span> <span class="n">LangChainAdapter</span><span class="p">()</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.adapters.event_stream</span><span class="w"> </span><span class="kn">import</span> <span class="n">EventStreamAdapter</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 2. Define a Canonical Request (e.g., a request to execute a specific tool)</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">canonical_request</span> <span class="o">=</span> <span class="n">CanonicalMessage</span><span class="p">(</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">message_type</span><span class="o">=</span><span class="s2">&quot;TOOL_CALL&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">payload</span><span class="o">=</span><span class="p">{</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="s2">&quot;tool_name&quot;</span><span class="p">:</span> <span class="s2">&quot;weather_lookup&quot;</span><span class="p">,</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;San Francisco&quot;</span><span class="p">}</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="p">}</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">stream</span> <span class="o">=</span> <span class="n">EventStreamAdapter</span><span class="p">(</span><span class="n">agent_id</span><span class="o">=</span><span class="s2">"stream_agent"</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="p">{</span><span class="s2">"event"</span><span class="p">:</span> <span class="s2">"chunk"</span><span class="p">,</span> <span class="s2">"chunk_index"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"total_chunks"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">:</span> <span class="s2">"hello"</span><span class="p">}</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">msg</span> <span class="o">=</span> <span class="k">await</span> <span class="n">stream</span><span class="o">.</span><span class="n">ingest</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">intent</span><span class="p">,</span> <span class="n">msg</span><span class="o">.</span><span class="n">message_type</span><span class="p">,</span> <span class="n">msg</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c1"># 3. Translate the message to the LangChain format</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">langchain_payload</span> <span class="o">=</span> <span class="n">langchain_adapter</span><span class="o">.</span><span class="n">to_agent_format</span><span class="p">(</span><span class="n">canonical_request</span><span class="p">)</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Successfully Translated to LangChain Format ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">langchain_payload</span><span class="p">)</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Translation Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
-<h3 id="example-2-routing-and-handling-errors">Example 2: Routing and Handling Errors<a class="headerlink" href="#example-2-routing-and-handling-errors" title="Permanent link">&para;</a></h3>
-<p>This demonstrates how the gateway structure handles routing and potential failures using the defined error mechanisms.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.canonical_message</span><span class="w"> </span><span class="kn">import</span> <span class="n">CanonicalMessage</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentGatewayError</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Assume we have a routing mechanism that directs the message</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">route_message</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">CanonicalMessage</span><span class="p">):</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">if</span> <span class="n">message</span><span class="o">.</span><span class="n">message_type</span> <span class="o">==</span> <span class="s2">&quot;STATE_UPDATE&quot;</span><span class="p">:</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Routing to State Coordinator...&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="c1"># In a real system, this would call a state manager</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="kc">True</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">elif</span> <span class="n">message</span><span class="o">.</span><span class="n">message_type</span> <span class="o">==</span> <span class="s2">&quot;INVALID_COMMAND&quot;</span><span class="p">:</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="c1"># Simulate a failure scenario</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">raise</span> <span class="n">AgentGatewayError</span><span class="p">(</span><span class="s2">&quot;Protocol mismatch detected during routing.&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Routing standard message type: </span><span class="si">{</span><span class="n">message</span><span class="o">.</span><span class="n">message_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="k">return</span> <span class="kc">True</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="c1"># Test Case 1: Successful Routing</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">success_msg</span> <span class="o">=</span> <span class="n">CanonicalMessage</span><span class="p">(</span><span class="n">message_type</span><span class="o">=</span><span class="s2">&quot;STATE_UPDATE&quot;</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;key&quot;</span><span class="p">:</span> <span class="s2">&quot;user_session&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;active&quot;</span><span class="p">})</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">route_message</span><span class="p">(</span><span class="n">success_msg</span><span class="p">)</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="k">except</span> <span class="n">AgentGatewayError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Caught expected error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="c1"># Test Case 2: Failure Handling</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="n">failure_msg</span> <span class="o">=</span> <span class="n">CanonicalMessage</span><span class="p">(</span><span class="n">message_type</span><span class="o">=</span><span class="s2">&quot;INVALID_COMMAND&quot;</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="p">{})</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="n">route_message</span><span class="p">(</span><span class="n">failure_msg</span><span class="p">)</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="k">except</span> <span class="n">AgentGatewayError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Successfully caught gateway error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<p>This prints <code>stream_result response {'chunk_index': 0, 'total_chunks': 2, 'data': 'hello'}</code>.</p>
+<h2 id="look-up-a-route">Look up a route<a class="headerlink" href="#look-up-a-route" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConversationRouter</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">router</span> <span class="o">=</span> <span class="n">ConversationRouter</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">router</span><span class="o">.</span><span class="n">register_route</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">conversation_id</span><span class="o">=</span><span class="s2">"conv_123"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">primary_agent</span><span class="o">=</span><span class="s2">"analyzer"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">fallback_agents</span><span class="o">=</span><span class="p">[</span><span class="s2">"backup_analyzer"</span><span class="p">],</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">protocol</span><span class="o">=</span><span class="s2">"langchain"</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">timeout_ms</span><span class="o">=</span><span class="mi">30000</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">route</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">get_route</span><span class="p">(</span><span class="s2">"conv_123"</span><span class="p">,</span> <span class="n">intent</span><span class="o">=</span><span class="s2">"analyze"</span><span class="p">)</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">route</span><span class="o">.</span><span class="n">primary</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">fallbacks</span><span class="p">)</span>             <span class="c1"># analyzer ['backup_analyzer']</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">route</span><span class="o">.</span><span class="n">next_fallback</span><span class="p">(</span><span class="s2">"analyzer"</span><span class="p">))</span>             <span class="c1"># backup_analyzer</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">router</span><span class="o">.</span><span class="n">check_cycle</span><span class="p">(</span><span class="s2">"conv_123"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">))</span>    <span class="c1"># False</span>
 </code></pre></div>
-<h3 id="example-3-command-line-interface-cli-interaction">Example 3: Command Line Interface (CLI) Interaction<a class="headerlink" href="#example-3-command-line-interface-cli-interaction" title="Permanent link">&para;</a></h3>
-<p>For quick testing or integration into a larger system, AgentBridge provides a CLI entry point (<code>openclaw_gateway.cli</code>).</p>
-<p><em>(Note: This requires running the script from the command line, not directly in a Python interpreter.)</em></p>
-<p><strong>To run this example, save the following as <code>run_gateway.py</code> and execute it:</strong></p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># run_gateway.py (Conceptual usage via CLI)</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># This simulates invoking the CLI functionality defined in openclaw_gateway.cli</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># In a real scenario, you would run: python -m openclaw_gateway.cli --command process --input &quot;...&quot;</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openclaw_gateway.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;AgentBridge Gateway CLI&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--command&quot;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;process&#39;</span><span class="p">,</span> <span class="s1">&#39;status&#39;</span><span class="p">])</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--input&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Input message payload for processing&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="c1"># The main function handles parsing and execution based on the command</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">main</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<p><code>get_route</code> is a dictionary lookup and raises <code>ValueError</code> for an unknown conversation. The router does not call the adapters; connecting the two is left to the caller.</p>
+<h2 id="the-command-line">The command line<a class="headerlink" href="#the-command-line" title="Permanent link">&para;</a></h2>
+<p><code>openclaw-gateway</code> has five commands. Only <code>version</code> does anything; <code>register</code>, <code>start</code>, <code>status</code> and <code>submit</code> print one line and contain a <code>TODO</code> for the real behaviour.</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>openclaw-gateway<span class="w"> </span>--help
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>openclaw-gateway<span class="w"> </span>version
 </code></pre></div>
-<p><strong>Execution:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Simulate processing an input message</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>run_gateway.py<span class="w"> </span>--command<span class="w"> </span>process<span class="w"> </span>--input<span class="w"> </span><span class="s1">&#39;{&quot;type&quot;: &quot;QUERY&quot;, &quot;data&quot;: &quot;What is the weather?&quot;}&#39;</span>
-</code></pre></div>
-<h2 id="module-reference">📚 Module Reference<a class="headerlink" href="#module-reference" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Module/Class</th>
-<th style="text-align: left;">Purpose</th>
-<th style="text-align: left;">Key Functionality</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>openclaw_gateway.canonical_message</code></td>
-<td style="text-align: left;">Defines the universal data structure for all inter-agent communication.</td>
-<td style="text-align: left;"><code>CanonicalMessage</code> class</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>openclaw_gateway.adapters.langchain</code></td>
-<td style="text-align: left;">Implements the translation logic specifically for LangChain agent inputs/outputs.</td>
-<td style="text-align: left;"><code>LangChainAdapter.to_agent_format()</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>openclaw_gateway.errors</code></td>
-<td style="text-align: left;">Provides custom exceptions for predictable failure handling across the gateway.</td>
-<td style="text-align: left;"><code>AgentGatewayError</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>openclaw_gateway.cli</code></td>
-<td style="text-align: left;">Provides a command-line interface for testing and simple gateway operations.</td>
-<td style="text-align: left;"><code>main()</code> function</td>
-</tr>
-</tbody>
-</table>
 
 
 

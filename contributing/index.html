@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.">
+        <meta name="description" content="Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format.">
       
       
         <meta name="author" content="Andrew Young">
@@ -843,11 +843,12 @@
 <h2 id="development-setup">Development Setup<a class="headerlink" href="#development-setup" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Automate-Capture/agent-bridge.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>agent-bridge
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </code></pre></div>
 <h2 id="running-tests">Running Tests<a class="headerlink" href="#running-tests" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pytest<span class="w"> </span>tests/
 </code></pre></div>
+<p>With the <code>dev</code> extra installed, 11 tests fail and 477 pass (measured December 2026). Seven of the failures call methods the current classes do not have (for example <code>ConversationContextManager.get_or_create_context</code>), three expect behaviour the adapters and <code>ProtocolAdapter</code> do not implement, and one asserts that <code>pyproject.toml</code> uses setuptools while it uses hatchling. Fixing or removing these tests is open work.</p>
 <h2 id="code-style">Code Style<a class="headerlink" href="#code-style" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Follow PEP 8 conventions</li>

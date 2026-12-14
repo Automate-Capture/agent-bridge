@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.">
+        <meta name="description" content="Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format.">
       
       
         <meta name="author" content="Andrew Young">
@@ -452,10 +452,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#autonomous-gateway-for-dynamic-protocol-adaptation-and-semantic-routing-between-ai-agents" class="md-nav__link">
+  <a href="#what-it-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Autonomous Gateway for Dynamic Protocol Adaptation and Semantic Routing Between AI Agents
+        What it does
       
     </span>
   </a>
@@ -463,10 +463,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
+  <a href="#what-it-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 Overview
+        What it does not do
       
     </span>
   </a>
@@ -474,32 +474,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#key-capabilities" class="md-nav__link">
+  <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✨ Key Capabilities
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-technology-deep-dive" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Core Technology Deep Dive
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-start" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚡ Quick Start
+        Next
       
     </span>
   </a>
@@ -764,10 +742,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#autonomous-gateway-for-dynamic-protocol-adaptation-and-semantic-routing-between-ai-agents" class="md-nav__link">
+  <a href="#what-it-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Autonomous Gateway for Dynamic Protocol Adaptation and Semantic Routing Between AI Agents
+        What it does
       
     </span>
   </a>
@@ -775,10 +753,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
+  <a href="#what-it-does-not-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🚀 Overview
+        What it does not do
       
     </span>
   </a>
@@ -786,32 +764,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#key-capabilities" class="md-nav__link">
+  <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✨ Key Capabilities
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#core-technology-deep-dive" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🛠️ Core Technology Deep Dive
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-start" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ⚡ Quick Start
+        Next
       
     </span>
   </a>
@@ -839,65 +795,30 @@
 
 
 <h1 id="agentbridge">AgentBridge<a class="headerlink" href="#agentbridge" title="Permanent link">&para;</a></h1>
-<h2 id="autonomous-gateway-for-dynamic-protocol-adaptation-and-semantic-routing-between-ai-agents">Autonomous Gateway for Dynamic Protocol Adaptation and Semantic Routing Between AI Agents<a class="headerlink" href="#autonomous-gateway-for-dynamic-protocol-adaptation-and-semantic-routing-between-ai-agents" title="Permanent link">&para;</a></h2>
-<div class="hero">
-  <h1 class="display-1">AgentBridge</h1>
-  <p class="lead">The autonomous gateway enabling seamless, intelligent communication between heterogeneous AI agents.</p>
+<p>AgentBridge is a Python library that converts messages between the formats used by different AI agent frameworks (LangChain tool calls, AutoGPT tasks, event streams) by way of one shared message format.</p>
+<div class="admonition note">
+<p class="admonition-title">Status</p>
+<p>An experimental implementation from the Research Radar pipeline, installed from source. The repository has unit tests and no recorded benchmarks. There is no running gateway server: the <code>openclaw-gateway</code> commands <code>register</code>, <code>start</code>, <code>status</code> and <code>submit</code> only print a line, and the router does not call the adapters.</p>
 </div>
-
-<hr />
-<h2 id="overview">🚀 Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<p>AgentBridge is a production-grade, autonomous gateway designed to solve the critical interoperability challenge in complex multi-agent systems. It acts as the intelligent intermediary, allowing agents built on vastly different architectures (e.g., LangChain, AutoGPT, custom vector contexts) to communicate as if they shared a native language.</p>
-<p>Our core innovation lies in <strong>Dynamic Protocol Adaptation</strong> and <strong>Semantic Routing</strong>, ensuring messages are not just passed, but are correctly interpreted, transformed, and routed based on deep contextual understanding.</p>
-<hr />
-<h2 id="key-capabilities">✨ Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
-<div class="row">
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-primary">
-      <div class="card-body text-center">
-        <i class="fas fa-exchange-alt fa-3x text-primary mb-3"></i>
-        <h5 class="card-title">Dynamic Protocol Adaptation</h5>
-        <p class="card-text">Automatically translates messages between disparate agent formats (e.g., LangChain tool calls $\leftrightarrow$ AutoGPT commands) using AST transformation.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-primary">
-      <div class="card-body text-center">
-        <i class="fas fa-route fa-3x text-primary mb-3"></i>
-        <h5 class="card-title">Semantic Routing Engine</h5>
-        <p class="card-text">Routes messages not just by address, but by *intent*. Ensures the right agent receives the message based on its semantic content.</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 mb-4">
-    <div class="card h-100 shadow-sm border-primary">
-      <div class="card-body text-center">
-        <i class="fas fa-sync-alt fa-3x text-primary mb-3"></i>
-        <h5 class="card-title">Distributed State Coordination</h5>
-        <p class="card-text">Maintains consistent, shared state across distributed agents, enabling complex, multi-step workflows with guaranteed consistency.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<hr />
-<h2 id="core-technology-deep-dive">🛠️ Core Technology Deep Dive<a class="headerlink" href="#core-technology-deep-dive" title="Permanent link">&para;</a></h2>
-<p>The heart of AgentBridge is the <strong>MessageTranslationEngine</strong>. This module leverages <strong>Abstract Syntax Tree (AST) transformation</strong> combined with bidirectional schema mapping tables. This allows us to reliably convert complex, agent-specific message structures—such as LangChain tool calls, AutoGPT command structures, or custom vector-based contexts—into a unified internal representation and back again, ensuring zero semantic loss during translation.</p>
-<hr />
-<h2 id="quick-start">⚡ Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
-<p>Ready to bridge your agents? Get AgentBridge running in minutes.</p>
-<div class="text-center my-4">
-  <pre><code>pip install agentbridge</code></pre>
-  <a href="/docs/getting-started.md" class="btn btn-primary btn-lg mt-3">
-    <i class="fas fa-arrow-right me-2"></i> Get Started Now
-  </a>
-</div>
-
-<hr />
-<div class="text-center mt-5">
-  <p class="text-muted">Built for robust, scalable, and intelligent multi-agent orchestration.</p>
-</div>
+<p><img alt="A LangChain tool call named analyze_document is read by LangChainAdapter.ingest into a CanonicalMessage with intent analyze, then written by AutoGPTAdapter.egress as an AutoGPT task with the same document id, format and size." src="assets/figures/translate-light.svg" /></p>
+<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
+<p>Each framework describes a request differently: a LangChain tool call is a <code>tool_calls</code> list, an AutoGPT task is a nested <code>task</code> object. AgentBridge gives each framework an <em>adapter</em> that reads its format into a <code>CanonicalMessage</code> and writes a <code>CanonicalMessage</code> back out. Adding a framework means writing one adapter, not one converter per pair.</p>
+<p>The package also contains:</p>
+<ul>
+<li>a <code>ConversationRouter</code> that looks up the primary agent and the fallback agents registered for a conversation id, and checks whether a new delegation would create a cycle;</li>
+<li><code>ProtocolNegotiationManager</code>, which picks a protocol from what two agents support;</li>
+<li><code>SemanticContextPreserver</code>, which checks that a transformed message keeps its intent and the payload fields that intent needs;</li>
+<li><code>DeduplicationTracker</code>, <code>StateCoordinator</code> (per-conversation state with vector clocks, last-write-wins), <code>ConversationContextManager</code> and a JSON-lines write-ahead log.</li>
+</ul>
+<p>"Semantic" has a narrow meaning here: an adapter reads the function name or task shape into one of three intents (<code>analyze</code>, <code>delegate</code>, <code>stream_result</code>), and <code>CanonicalMessage</code> checks that the payload has the fields that intent needs. The router does not look at the intent.</p>
+<h2 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li>It does not parse messages into an abstract syntax tree or use schema mapping tables. Each adapter is hand-written Python that reads one JSON shape.</li>
+<li>It does not run as a gateway: there is no <code>Gateway</code> class and no server.</li>
+<li>No translation accuracy, latency or throughput was measured. The repository has no benchmark results.</li>
+</ul>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a href="getting-started/installation/">Install it</a>, then <a href="getting-started/quick-start/">run the quick start</a>. The <a href="reference/">API reference</a> lists each module.</p>
 
 
 

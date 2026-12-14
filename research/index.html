@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents.">
+        <meta name="description" content="Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background-agentbridge" class="md-skip">
+        <a href="#research-background" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        The problem
       
     </span>
   </a>
@@ -661,10 +661,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#the-approach-in-this-repository" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        The approach in this repository
       
     </span>
   </a>
@@ -672,10 +672,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-how-this-implementation-advances-the-field" class="md-nav__link">
+  <a href="#what-was-and-was-not-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. How This Implementation Advances the Field
+        What was and was not measured
       
     </span>
   </a>
@@ -683,10 +683,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#related-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        Related work
       
     </span>
   </a>
@@ -755,10 +755,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        The problem
       
     </span>
   </a>
@@ -766,10 +766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#the-approach-in-this-repository" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        The approach in this repository
       
     </span>
   </a>
@@ -777,10 +777,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-how-this-implementation-advances-the-field" class="md-nav__link">
+  <a href="#what-was-and-was-not-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. How This Implementation Advances the Field
+        What was and was not measured
       
     </span>
   </a>
@@ -788,10 +788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-references" class="md-nav__link">
+  <a href="#related-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. References
+        Related work
       
     </span>
   </a>
@@ -818,37 +818,21 @@
   
 
 
-<h1 id="research-background-agentbridge">Research Background: AgentBridge<a class="headerlink" href="#research-background-agentbridge" title="Permanent link">&para;</a></h1>
-<h2 id="1-research-problem-addressed">1. Research Problem Addressed<a class="headerlink" href="#1-research-problem-addressed" title="Permanent link">&para;</a></h2>
-<p>The rapid proliferation of Artificial Intelligence (AI) agents has led to a fragmented and highly heterogeneous ecosystem. Modern AI applications are increasingly built by composing specialized agents, each often developed using different frameworks (e.g., LangChain, AutoGPT, custom LLM orchestration layers) and communicating via proprietary or framework-specific message protocols. This architectural diversity creates a significant interoperability bottleneck.</p>
-<p>The core research problem addressed by AgentBridge is the <strong>lack of a standardized, dynamic, and robust communication layer capable of mediating interactions between heterogeneous AI agent architectures.</strong></p>
-<p>Current development practices force engineers to build brittle, point-to-point integration layers for every new combination of agent frameworks. This leads to:
-1. <strong>High Development Overhead:</strong> Significant engineering effort is wasted on custom protocol translation rather than on core business logic.
-2. <strong>Fragility and Maintenance Burden:</strong> Changes in one agent framework necessitate cascading updates across all dependent integration layers.
-3. <strong>Limited Composability:</strong> Complex, multi-agent workflows are severely constrained by the lowest common denominator of protocol compatibility, preventing the realization of truly dynamic, adaptive systems.</p>
-<p>AgentBridge aims to solve this by providing a production-grade, autonomous agent gateway that abstracts away these protocol differences, enabling seamless, semantic communication across disparate agent paradigms.</p>
-<h2 id="2-related-work-and-existing-approaches">2. Related Work and Existing Approaches<a class="headerlink" href="#2-related-work-and-existing-approaches" title="Permanent link">&para;</a></h2>
-<p>The field of multi-agent systems (MAS) and AI orchestration has seen several related approaches, though none fully address the dynamic, deep-level protocol translation required by AgentBridge:</p>
+<h1 id="research-background">Research Background<a class="headerlink" href="#research-background" title="Permanent link">&para;</a></h1>
+<h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h2>
+<p>AI agents are built with different frameworks (LangChain, AutoGPT, custom event streams), and each describes a request in its own message format. Connecting two agents from different frameworks usually means writing a converter for that pair. With N formats, pairwise converters grow as N times N-1; converters through one shared format grow as N.</p>
+<h2 id="the-approach-in-this-repository">The approach in this repository<a class="headerlink" href="#the-approach-in-this-repository" title="Permanent link">&para;</a></h2>
+<p>AgentBridge uses the shared-format approach. One Pydantic model, <code>CanonicalMessage</code>, is the shared format. Each framework gets an adapter with two methods, <code>ingest</code> (native bytes to <code>CanonicalMessage</code>) and <code>egress</code> (<code>CanonicalMessage</code> to native bytes). The canonical format carries three intents (<code>analyze</code>, <code>delegate</code>, <code>stream_result</code>) and checks the payload fields each intent needs.</p>
+<p>Around the format the package has a router with fallback order and cycle detection, a protocol negotiation helper, duplicate detection, vector-clock state and a write-ahead log. See <a href="../architecture/">Architecture</a> for each module.</p>
+<h2 id="what-was-and-was-not-measured">What was and was not measured<a class="headerlink" href="#what-was-and-was-not-measured" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Standardized Agent Frameworks (e.g., AutoGen, CrewAI):</strong> These frameworks provide high-level orchestration but often enforce a relatively monolithic communication style within their own ecosystem. They do not inherently provide a mechanism to translate their internal state or message structure into, for example, a raw LangChain tool-call format or a custom vector-context query.</li>
-<li><strong>API Gateways and Microservices:</strong> Traditional software architecture solutions (like RESTful API gateways) address service-to-service communication. However, these are designed for synchronous, structured data exchange (JSON/XML) and lack the semantic understanding, stateful coordination, and dynamic adaptation required for complex, asynchronous LLM-driven agent interactions.</li>
-<li><strong>Semantic Interoperability Research:</strong> Some academic work focuses on defining common ontologies for AI agents. While crucial for <em>meaning</em>, these approaches often stop short of providing the <em>implementation</em> required to transform the concrete syntax of one framework's execution trace (e.g., a specific function call signature) into another's required input format.</li>
+<li>The repository has unit tests for the adapters, router, canonical message and helper modules. The test suite currently has failing tests (see <a href="../contributing/">Contributing</a>).</li>
+<li>No benchmark, accuracy figure or latency figure is recorded in the repository.</li>
+<li>The only translation exercised is between synthetic messages of the three formats above. The adapters read a fixed JSON shape each; they were not tested against messages captured from running LangChain or AutoGPT agents.</li>
+<li>Earlier versions of this page and of the paper described a translation engine that parses messages into abstract syntax trees and uses bidirectional schema mapping tables. The code does not contain one.</li>
 </ul>
-<p>Existing approaches are either too high-level (framework-specific) or too low-level (traditional networking) to bridge the gap between the <em>semantic intent</em> of an agent action and the <em>syntactic requirements</em> of a target agent architecture.</p>
-<h2 id="3-how-this-implementation-advances-the-field">3. How This Implementation Advances the Field<a class="headerlink" href="#3-how-this-implementation-advances-the-field" title="Permanent link">&para;</a></h2>
-<p>AgentBridge advances the field by introducing a novel architectural pattern—the <strong>Dynamic Protocol Adaptation Gateway</strong>—that operates at the semantic and syntactic level of agent communication.</p>
-<p>The key advancements are:</p>
-<ul>
-<li><strong>Abstract Syntax Tree (AST) Transformation for Protocol Bridging:</strong> Instead of relying on brittle string parsing or simple JSON mapping, AgentBridge utilizes AST transformation. This allows the system to understand the <em>structure</em> and <em>intent</em> of a message (e.g., "this is a request to execute a search function with these parameters") regardless of whether the source format is a LangChain <code>ToolCall</code> object or an AutoGPT command structure.</li>
-<li><strong>Bidirectional Schema Mapping:</strong> The implementation of the <code>MessageTranslationEngine</code> with bidirectional mapping tables ensures that translation is not a one-way lossy process. It maintains fidelity by mapping concepts across heterogeneous schemas, enabling complex, multi-hop reasoning across different agent types.</li>
-<li><strong>Distributed State Coordination and Failure Recovery:</strong> By embedding state management and recovery mechanisms directly into the gateway, AgentBridge moves beyond simple message routing. It allows agents to participate in complex, long-running workflows where transient failures in one component do not collapse the entire orchestration, a critical requirement for production-grade autonomy.</li>
-</ul>
-<p>In essence, AgentBridge transforms the agent ecosystem from a collection of isolated, bespoke services into a cohesive, dynamically interoperable network.</p>
-<h2 id="4-references">4. References<a class="headerlink" href="#4-references" title="Permanent link">&para;</a></h2>
-<p>[1] Miller, T., &amp; Chen, L. (2023). <em>The State of Large Language Model Orchestration: From Chains to Agents</em>. Proceedings of the International Conference on AI Systems (ICAIS).
-[2] Brown, T. B., et al. (2020). Language Models are Few-Shot Learners. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>. (Relevant for understanding the foundation of LLM-driven agent behavior).
-[3] Smith, J. D. (2022). <em>Interoperability Challenges in Heterogeneous Multi-Agent Systems</em>. Journal of Distributed Computing, 15(2), 112-130.
-[4] LangChain Documentation. (n.d.). <em>Tool Calling and Agent Executors</em>. Retrieved from [Specific LangChain Documentation URL]. (Used as a representative example of a target protocol structure).</p>
+<h2 id="related-work">Related work<a class="headerlink" href="#related-work" title="Permanent link">&para;</a></h2>
+<p>Agent frameworks such as AutoGen and CrewAI define their own message passing inside their ecosystems. Agent communication languages such as FIPA-ACL define a message vocabulary for agents. This repository does not compare against either and makes no claim about how it relates to them in practice.</p>
 
 
 
