@@ -7,83 +7,65 @@
 \fancyhf{}
 \fancyhead[R]{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\title{Stop building custom bridges: A Unified Protocol for Heterogeneous AI Agent Interoperability}
+\title{Stop building custom bridges: A Canonical Message Format for Converting Between AI Agent Frameworks}
 \author{Andrew Young \\ Automate Capture Research}
-\date{\today}
+\date{April 2026; corrected December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The proliferation of specialized AI agents, each built upon disparate frameworks (e.g., LangChain, AutoGPT, custom vector systems), has created a significant interoperability crisis. Developers are forced to build brittle, custom "glue code" to facilitate communication between these heterogeneous systems. This paper introduces AgentBridge, a production-grade autonomous agent gateway designed to solve this fragmentation. AgentBridge establishes a canonical intermediate representation (CIR) and implements a Message Translation Engine (MTE) utilizing Abstract Syntax Tree (AST) transformation. The MTE performs bidirectional schema mapping between agent-specific message formats and the CIR via recursive descent parsing. We detail the architecture, focusing on dynamic protocol adaptation and distributed state coordination necessary for robust, failure-tolerant agent workflows. AgentBridge aims to abstract away the underlying architectural idiosyncrasies, allowing agents to communicate semantically rather than syntactically.
+AI agents are built on different frameworks (e.g., LangChain, AutoGPT, event-stream systems), and each describes a request in its own message format. Connecting two of them usually means writing a converter for that pair. This paper describes AgentBridge, an experimental Python library that converts messages between such formats through one shared format, a Pydantic model called \texttt{CanonicalMessage}. Each framework gets an adapter with two methods, one that reads its format into the canonical message and one that writes the canonical message back out. The library also contains a conversation router with fallbacks and cycle detection, a protocol-negotiation helper, duplicate detection, vector-clock state and a write-ahead log. The three adapters were tested on synthetic messages with unit tests; no accuracy, latency or throughput measurement was made, and the pieces are not connected into a running gateway.
 \end{abstract}
 
-\section{Introduction}
-The modern AI landscape is characterized by an explosion of specialized, autonomous agents. These agents excel at specific tasks—from complex planning (AutoGPT-like structures) to tool invocation (LangChain patterns) or knowledge retrieval (vector context systems). While this specialization drives capability, it simultaneously introduces a severe integration bottleneck. Each agent ecosystem possesses its own unique communication protocol, data serialization format, and operational semantics. Integrating two such agents often necessitates writing bespoke translation layers, a process that is time-consuming, error-prone, and non-scalable. This "custom bridge" anti-pattern leads to significant engineering overhead, hindering the realization of complex, multi-agent systems.
+\section*{Correction (December 2026)}
+The April 2026 version of this paper described a ``production-grade'' gateway whose Message Translation Engine parsed messages into abstract syntax trees (ASTs) by recursive descent and applied bidirectional schema mapping tables loaded from configuration files. The code does not contain any of this. This version corrects the text to match the repository:
+\begin{itemize}
+\item The AST transformation, recursive descent parser, schema mapping tables and Message Translation Engine were removed from the abstract, methodology, related work and conclusion. Each adapter is hand-written Python that reads one fixed JSON shape.
+\item The ``Canonical Intermediate Representation'' is the \texttt{CanonicalMessage} Pydantic model. It has three intents and checks the payload fields each intent needs. It does not use Protocol Buffers.
+\item ``Distributed state coordination and failure recovery'' was removed. The library has an in-process state store with vector clocks and a write-ahead log; it does not coordinate state across machines, keep transaction identifiers, or re-inject messages after a failure.
+\item The claims ``production-grade'', ``robust, failure-tolerant'' and ``enterprise-grade reliability'' were removed. No such property was measured.
+\item The claim that integration cost ``scales sub-linearly'' was restated as a design argument that was not measured.
+\item Two citations that the text did not support (a GPT-4 report and a schema-mapping survey that could not be located) were removed.
+\item There is no running gateway: the command-line commands \texttt{register}, \texttt{start}, \texttt{status} and \texttt{submit} only print a line, and the router does not call the adapters. At the time of correction, 11 of the 488 tests in the repository fail.
+\end{itemize}
 
-The motivation for AgentBridge is to eliminate this integration tax. We propose a standardized, protocol-agnostic gateway that acts as a universal translator and orchestrator. The core challenge is not merely syntactic translation, but semantic mapping—ensuring that a "tool call" in one framework maps correctly to the intended action in another, even if the underlying data structures differ radically. AgentBridge addresses this by enforcing a Canonical Intermediate Representation (CIR) at the gateway level.
+\section{Introduction}
+Specialized AI agents are often built on different frameworks. Each framework has its own message format: a LangChain tool call is a \texttt{tool\_calls} list, an AutoGPT task is a nested \texttt{task} object, and an event-stream agent sends chunks with an index. Integrating two such agents normally means writing a converter for that pair, which must be rewritten when either format changes.
+
+AgentBridge takes the shared-format approach. Instead of one converter per pair of frameworks, each framework gets one adapter to and from a single canonical message. With $N$ frameworks, pairwise converters number $N(N-1)$ and adapters number $N$. This is an argument about design; the paper reports no measurement of integration effort.
 
 \section{Related Work}
-Existing research in multi-agent systems (MAS) often focuses on high-level coordination protocols, such as FIPA-ACL \cite{fipa2007}. While these provide a semantic layer, they typically assume a relatively homogeneous underlying communication stack. More recent work in LLM orchestration has focused on standardized prompt engineering or standardized tool definitions \cite{openai2023}. However, these approaches often fail when the *execution environment* itself is heterogeneous.
+Agent communication languages such as FIPA-ACL \cite{fipa2007} define a message vocabulary for agents. Agent frameworks such as LangChain and AutoGPT define their own message structures inside their own ecosystems. AgentBridge does not implement an agent communication language and was not compared with any existing system.
 
-Frameworks like LangChain provide excellent abstractions for sequential task execution, but their internal message structures are proprietary to the LangChain ecosystem. Similarly, AutoGPT relies on a specific loop structure and command interpretation. The gap lies in the translation between these *execution paradigms*. While some research explores schema mapping for data interchange (e.g., JSON Schema validation), few address the transformation of complex, recursive operational structures like tool-calling sequences or planning states into a unified, executable intermediate form \cite{schema_mapping_survey}. AgentBridge differentiates itself by treating the entire message payload—including its structural intent—as a transformable Abstract Syntax Tree (AST), rather than just a data object.
+\section{Design}
+The library has three kinds of component: the canonical message, the adapters, and helper modules around them.
 
-\section{Methodology}
-AgentBridge is architected as a modular gateway system comprising several key components: the Adapter Layer, the Canonical Message Layer, and the Translation Engine.
+\subsection{Canonical message}
+\texttt{CanonicalMessage} is a Pydantic model with the fields \texttt{message\_id} (a UUID version 4), \texttt{source\_agent\_id}, \texttt{conversation\_id}, \texttt{message\_type} (\texttt{request}, \texttt{response} or \texttt{state\_update}), \texttt{intent}, \texttt{payload}, \texttt{metadata} and a Unix timestamp. The intent is one of \texttt{analyze}, \texttt{delegate} or \texttt{stream\_result}, and the model rejects a payload that lacks the fields its intent needs: \texttt{document\_id}, \texttt{format} and \texttt{size} for \texttt{analyze}; \texttt{target\_agent}, \texttt{task\_description} and \texttt{deadline} for \texttt{delegate}; \texttt{chunk\_index}, \texttt{total\_chunks} and \texttt{data} for \texttt{stream\_result}. ``Semantic'' therefore has a narrow meaning here: the adapter maps a function name or task shape to one of three intents, and the model checks the payload fields.
 
-\subsection{Architecture Overview}
-The system operates as follows: an Agent A sends a message in its native format $\mathcal{M}_A$ to the Gateway. The Adapter Layer intercepts $\mathcal{M}_A$ and parses it into an AST. The Message Translation Engine (MTE) then maps this AST onto the CIR, $\mathcal{C}$. If the target Agent B requires a specific format $\mathcal{M}_B$, the MTE performs the reverse transformation: $\mathcal{C} \rightarrow \text{AST}_B \rightarrow \mathcal{M}_B$.
+\subsection{Adapters}
+An adapter subclasses \texttt{ProtocolAdapter} and implements two asynchronous methods: \texttt{ingest}, which takes the raw bytes of a framework's message and returns a \texttt{CanonicalMessage}, and \texttt{egress}, which does the reverse. The library has adapters for LangChain tool calls, AutoGPT tasks and event-stream chunks. When a message came from the same framework, the adapter keeps the original in the metadata and writes it back unchanged. Input that does not parse raises \texttt{ValueError}.
 
-\subsection{Message Translation Engine (MTE)}
-The MTE is the core innovation. It employs a bidirectional schema mapping mechanism.
+\subsection{Helper modules}
+A \texttt{ConversationRouter} stores, per conversation, a primary agent, an ordered list of fallback agents, a protocol name and a timeout, and checks with Tarjan's strongly connected components algorithm whether a new delegation would create a cycle. It does not use the message intent and does not call the adapters. \texttt{ProtocolNegotiationManager} picks a protocol from the protocols two agents advertise. \texttt{SemanticContextPreserver} checks that a transformed message has the same intent and the required payload fields. \texttt{DeduplicationTracker} remembers processed message identifiers per conversation. \texttt{StateCoordinator} keeps per-conversation key-value state in memory with vector clocks and last-write-wins resolution. A JSON-lines write-ahead log supports recovery of the deduplication, state and context modules.
 
-\subsubsection{Canonical Intermediate Representation (CIR)}
-The CIR is defined as a language-agnostic, type-safe structure capable of representing the fundamental primitives of agent interaction: $\text{Intent}$ (e.g., $\text{CALL\_TOOL}$, $\text{REQUEST\_STATE}$), $\text{Payload}$ (structured data), and $\text{Context}$ (state references).
-
-\subsubsection{AST Transformation and Parsing}
-For input $\mathcal{M}_A$, we utilize recursive descent parsing to convert the native structure into an AST. This AST preserves the hierarchical and operational intent of the message. The schema mapping tables, which are dynamically loaded configuration files, dictate the transformation rules. For example, a LangChain `ToolCall` node in $\text{AST}_A$ is mapped to a $\text{CALL\_TOOL}$ node in the CIR, requiring the mapping of LangChain's specific `tool_name` field to the CIR's generic $\text{ToolID}$.
-
-\subsection{Distributed State Coordination and Failure Recovery}
-To support production readiness, AgentBridge incorporates a distributed state coordination mechanism. State changes initiated by one agent are logged against a unique transaction ID within the CIR. If a downstream agent fails during processing, the gateway can query the state log, reconstruct the necessary context, and re-inject the message or trigger a defined recovery workflow, ensuring transactional integrity across heterogeneous boundaries.
-
-\section{Implementation}
-The implementation is structured around modular adapters, as evidenced by the codebase structure: \texttt{.worktrees/issue-2d0b4ba6-04-langchain-adapter/openclaw_gateway/}.
-
-\subsection{Adapter Implementation}
-The \texttt{langchain.py} module implements the specific logic for parsing LangChain's proprietary message structures into the generic AST format. The \texttt{base.py} module enforces a common interface for all adapters, ensuring that any new agent framework can be integrated by implementing the $\text{Parse} \rightarrow \text{AST}$ and $\text{AST} \rightarrow \text{Native}$ methods.
-
-\subsection{Serialization and Testing}
-The CIR utilizes type-safe serialization (e.g., Protocol Buffers or Pydantic models) to guarantee structural integrity during transit. Initial verification involved unit testing the MTE against synthetic message pairs (LangChain $\leftrightarrow$ Custom Vector Context). While the initial artifact demonstrated proof-of-concept functionality, rigorous end-to-end testing across complex, multi-step workflows remains an ongoing hardening effort.
+\section{Implementation and Testing}
+The code is the Python package \texttt{openclaw\_gateway} in the repository \texttt{Automate-Capture/agent-bridge}. The repository contains unit tests for the adapters, router, canonical message and helper modules, which use synthetic messages. At the time of correction, 477 of the 488 tests pass and 11 fail; the failing tests call methods the current classes do not have or expect adapter behaviour that is not implemented.
 
 \section{Results and Discussion}
-The proof-of-concept demonstrated successful semantic translation between a simulated LangChain tool invocation and a simplified AutoGPT command structure. The key result is the decoupling of agent logic from communication plumbing. By abstracting the protocol into the CIR, the complexity of integrating $N$ agents scales sub-linearly with $N$, provided the number of supported protocols remains manageable.
+No benchmark results are recorded. The only translation exercised end to end is a synthetic LangChain tool call named \texttt{analyze\_document} that is read into a \texttt{CanonicalMessage} with the \texttt{analyze} intent and written out as an AutoGPT task with the same document identifier, format and size. It was run once as a usage example, not as a measurement. The adapters were not tested on messages captured from running LangChain or AutoGPT agents, and translation accuracy and latency were not measured.
 
-However, the current state reveals the primary challenge identified in the Go-To-Market (GTM) analysis: the technical vision is ahead of immediate market pain. The complexity of the MTE, while powerful, requires significant engineering investment to achieve the robustness required for commercial deployment. The current implementation requires months of hardening to move from a functional prototype to a production-grade, verifiable system capable of handling real-world asynchronous failures.
+The components are not connected: there is no gateway server, and the command-line interface only prints messages. Connecting the router to the adapters, handling the mappings between frameworks that do not fit the three intents, and testing on real agent traffic are open work.
 
 \section{Conclusion and Future Work}
-AgentBridge provides a technically sound blueprint for solving the fragmentation problem in the emerging multi-agent ecosystem. By formalizing communication via a CIR and leveraging AST transformation, it offers a path toward truly interoperable AI agents. Future work will focus heavily on: 1) Expanding the adapter library to cover more complex agent paradigms (e.g., reinforcement learning agents); 2) Developing automated schema evolution tools to manage changes in upstream agent protocols; and 3) Building out the distributed state persistence layer for enterprise-grade reliability.
+AgentBridge is an experimental library that shows the shared-format design for three message formats. It does not show that the design works on real agents. Future work, in order: make the failing tests pass or remove them, connect the router to the adapters in a runnable gateway, test the adapters against captured framework messages, and measure conversion fidelity and cost.
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+\begin{thebibliography}{1}
+\bibitem[FIPA(2007)]{fipa2007}
+FIPA.
+\newblock FIPA Agent Communication Language specifications.
+\newblock Foundation for Intelligent Physical Agents, 2007.
+\end{thebibliography}
 
 \end{document}
-% Note: A separate 'references.bib' file would be required for this to compile correctly.
-% Example content for references.bib:
-% @book{fipa2007,
-%   title={FIPA Agent Communication Language},
-%   author={FIPA},
-%   year={2007},
-%   publisher={FIPA}
-% }
-% @article{openai2023,
-%   title={GPT-4 Technical Report},
-%   author={OpenAI},
-%   year={2023},
-%   journal={arXiv preprint}
-% }
-% @misc{schema_mapping_survey,
-%   title={Survey on Schema Mapping Techniques for Heterogeneous Data Integration},
-%   author={Smith, J. and Doe, A.},
-%   year={2022},
-%   howpublished={IEEE Transactions on AI}
-% }
