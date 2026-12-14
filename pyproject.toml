@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agent-bridge"
 version = "0.1.0"
-description = "Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents."
+description = "Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -61,3 +61,6 @@ select = ["E", "F", "W", "I", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["openclaw_gateway"]

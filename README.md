@@ -2,7 +2,7 @@
 
 AgentBridge is a Python library that converts messages between the formats used by different AI agent frameworks (LangChain tool calls, AutoGPT tasks, event streams) by way of one shared message format.
 
-> **Status:** an experimental implementation from the Research Radar pipeline, installed from source. The repository has unit tests and no recorded benchmarks. The `gateway` module that the package docstring mentions does not exist, and the command-line commands only print messages. Published code alone does not establish independent reproduction or production readiness.
+> **Status:** an experimental implementation from the Research Radar pipeline, installed from source. The repository has unit tests and no recorded benchmarks. There is no `gateway` module (`openclaw_gateway.Gateway` is always `None`), and the command-line commands only print messages. Published code alone does not establish independent reproduction or production readiness.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
@@ -144,7 +144,7 @@ Required payload keys: `analyze` needs `document_id`, `format`, `size`; `delegat
 
 ### Tests and docs
 
-`tests/` holds pytest tests for the adapters, router, canonical message and the helper modules; run them with `pytest` after installing. The [documentation site](https://automate-capture.github.io/agent-bridge/) describes some things the code does not contain (for example an AST-based "message translation engine"); where it differs from the code, trust the code.
+`tests/` holds pytest tests for the adapters, router, canonical message and the helper modules; run them with `pytest` after installing. The [documentation site](https://automate-capture.github.io/agent-bridge/) describes the same modules as this README. 11 of the 488 tests fail (measured December 2026); they call methods the current classes lack, or expect adapter behaviour that is not implemented.
 
 ## Paper
 

@@ -18,7 +18,7 @@ def version_callback(value: bool) -> None:
 
 
 app = typer.Typer(
-    help="openclaw-gateway: Lightweight agent-to-agent message translation gateway"
+    help="openclaw-gateway: convert agent messages between frameworks (only `version` is implemented)"
 )
 
 

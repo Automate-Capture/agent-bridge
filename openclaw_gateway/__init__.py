@@ -1,12 +1,12 @@
 """
-openclaw-gateway: Lightweight agent-to-agent message translation gateway.
+openclaw-gateway: converts messages between agent frameworks through one canonical format.
 
-This module provides the core classes and CLI entry point for the openclaw-gateway package.
-It enables seamless communication between heterogeneous autonomous agents by normalizing
-messages to a canonical format and handling protocol translation.
+The package holds a canonical message type, one adapter per framework (LangChain, AutoGPT,
+event stream), a conversation router and some helper modules. It does not contain a running
+gateway server: there is no gateway module, so ``Gateway`` below is always ``None``.
 
 Public API:
-- Gateway: Main gateway orchestrator class
+- Gateway: always None (the module does not exist)
 - LangChainAdapter: Adapter for LangChain agent protocol
 - AutoGPTAdapter: Adapter for AutoGPT agent protocol
 - EventStreamAdapter: Adapter for event-streaming agents
