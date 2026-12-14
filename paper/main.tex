@@ -36,7 +36,7 @@ Specialized AI agents are often built on different frameworks. Each framework ha
 AgentBridge takes the shared-format approach. Instead of one converter per pair of frameworks, each framework gets one adapter to and from a single canonical message. With $N$ frameworks, pairwise converters number $N(N-1)$ and adapters number $N$. This is an argument about design; the paper reports no measurement of integration effort.
 
 \section{Related Work}
-Agent communication languages such as FIPA-ACL \cite{fipa2007} define a message vocabulary for agents. Agent frameworks such as LangChain and AutoGPT define their own message structures inside their own ecosystems. AgentBridge does not implement an agent communication language and was not compared with any existing system.
+Agent communication languages such as FIPA-ACL define a message vocabulary for agents. Agent frameworks such as LangChain and AutoGPT define their own message structures inside their own ecosystems. AgentBridge does not implement an agent communication language and was not compared with any existing system.
 
 \section{Design}
 The library has three kinds of component: the canonical message, the adapters, and helper modules around them.
@@ -61,11 +61,5 @@ The components are not connected: there is no gateway server, and the command-li
 \section{Conclusion and Future Work}
 AgentBridge is an experimental library that shows the shared-format design for three message formats. It does not show that the design works on real agents. Future work, in order: make the failing tests pass or remove them, connect the router to the adapters in a runnable gateway, test the adapters against captured framework messages, and measure conversion fidelity and cost.
 
-\begin{thebibliography}{1}
-\bibitem[FIPA(2007)]{fipa2007}
-FIPA.
-\newblock FIPA Agent Communication Language specifications.
-\newblock Foundation for Intelligent Physical Agents, 2007.
-\end{thebibliography}
 
 \end{document}
