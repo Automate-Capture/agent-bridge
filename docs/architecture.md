@@ -1,59 +1,40 @@
-# AgentBridge Architecture
+# Architecture
 
-AgentBridge is designed to be a robust, production-grade autonomous agent gateway system. Its core mission is to facilitate seamless, dynamic communication between heterogeneous AI agent architectures. It achieves this by providing a unified interface layer that handles protocol adaptation, semantic message routing, and distributed state coordination, ensuring resilience and interoperability across diverse agent ecosystems.
+The package `openclaw_gateway` is a set of independent parts around one message type. Nothing in the repository wires them into a running server.
 
-## System Overview
+![A LangChain tool call is read by LangChainAdapter.ingest into a CanonicalMessage, then written by AutoGPTAdapter.egress as an AutoGPT task.](assets/figures/translate-light.svg)
 
-The architecture centers around the `openclaw_gateway` package, which acts as the central nervous system. It abstracts away the complexities of underlying agent frameworks (like LangChain, AutoGPT, etc.) by enforcing a canonical message format. The system utilizes a sophisticated `MessageTranslationEngine` powered by Abstract Syntax Tree (AST) transformations and bidirectional schema mapping to translate messages accurately between disparate agent dialects, enabling true semantic interoperability.
-
-## Module Relationships
-
-The following diagram illustrates the structural dependencies within the `openclaw_gateway` module.
+## Message flow that exists in the code
 
 ```mermaid
-graph TD
-    A[openclaw_gateway/__init__.py] --> B(openclaw_gateway/canonical_message.py);
-    A --> C(openclaw_gateway/errors.py);
-    A --> D(openclaw_gateway/cli.py);
-    A --> E(openclaw_gateway/adapters/__init__.py);
-    A --> F(openclaw_gateway/adapters/base.py);
-    A --> G(openclaw_gateway/adapters/langchain.py);
-
-    E --> F;
-    E --> G;
-
-    F --> B;
-    G --> B;
-
-    D --> E;
-    D --> C;
-
-    subgraph Adapters
-        F
-        G
-    end
+graph LR
+    A[LangChain JSON] -->|LangChainAdapter.ingest| C[CanonicalMessage]
+    B[AutoGPT JSON] -->|AutoGPTAdapter.ingest| C
+    E[Event-stream JSON] -->|EventStreamAdapter.ingest| C
+    C -->|LangChainAdapter.egress| A2[LangChain JSON]
+    C -->|AutoGPTAdapter.egress| B2[AutoGPT JSON]
+    C -->|EventStreamAdapter.egress| E2[Event-stream JSON]
 ```
 
-## Module Descriptions
+An adapter subclasses `ProtocolAdapter` and implements two async methods. When a message came from the same framework, the adapter keeps the original (`tool_calls` or the AutoGPT task) in `metadata` and writes it back unchanged on egress. Adapters raise `ValueError` for input that does not parse.
 
-| Module | Path | Role |
-| :--- | :--- | :--- |
-| **Gateway Entry Point** | `__init__.py` | Initializes the gateway components, manages service registration, and provides the primary public interface for the system. |
-| **Canonical Message** | `canonical_message.py` | Defines the standardized, internal message structure used across the entire system. This acts as the lingua franca, decoupling agents from each other. |
-| **Errors** | `errors.py` | Central repository for custom exceptions and error handling logic, ensuring predictable failure recovery across the gateway. |
-| **CLI Interface** | `cli.py` | Provides a command-line interface for testing, configuration, and direct interaction with the gateway services. |
-| **Adapter Base** | `adapters/base.py` | Defines the abstract interface (`BaseAdapter`) that all specific agent adapters must implement. This enforces a contract for message translation and interaction. |
-| **LangChain Adapter** | `adapters/langchain.py` | Implements the specific logic to translate between the Canonical Message format and the proprietary message structures used by LangChain agents (e.g., tool calls, prompt structures). |
-| **Message Translation Engine** | *(Implied within Adapters/Base)* | The core logic responsible for AST transformation and schema mapping. It takes a message in one format, parses its structure, maps it against bidirectional schema tables, transforms it into the Canonical format, and then transforms it into the target agent's format. |
+## Modules
 
-## Data Flow Explanation
+| Module | Role |
+| :--- | :--- |
+| `canonical_message.py` | `CanonicalMessage`, a Pydantic model. Checks that `message_id` is a UUID version 4 and that the payload has the fields its intent needs. |
+| `adapters/base.py` | `ProtocolAdapter`, the abstract base class. |
+| `adapters/langchain.py`, `autogpt.py`, `event_stream.py` | The three adapters. |
+| `router.py` | `ConversationRouter`: routes registered by conversation id, fallback order, and cycle detection with Tarjan's strongly connected components algorithm. It never calls an adapter. |
+| `negotiation.py` | `ProtocolNegotiationManager`: picks a protocol from the capabilities two agents advertise. |
+| `semantic_preserver.py` | `SemanticContextPreserver`: compares two messages' intent and required payload fields. |
+| `deduplication.py` | `DeduplicationTracker`: remembers processed message ids per conversation. |
+| `state_coordinator.py` | `StateCoordinator`: key-value state per conversation with vector clocks and last-write-wins. |
+| `context_manager.py` | `ConversationContextManager`: conversation contexts and delegation chains. |
+| `wal.py` | `WAL`: a JSON-lines write-ahead log used by the three modules above. Its default path is `/var/lib/openclaw/gateway.wal`. |
+| `errors.py` | Error classes (`OpenclawError` and subclasses). The package defines them; no module raises them yet. |
+| `cli.py` | The `openclaw-gateway` Typer app. Only `version` is implemented. |
 
-The data flow in AgentBridge follows a clear pattern of **Ingestion $\rightarrow$ Canonicalization $\rightarrow$ Routing $\rightarrow$ Adaptation $\rightarrow$ Egress**.
+## What is not here
 
-1. **Ingestion (External Agent $\rightarrow$ Gateway):** An external agent (e.g., a LangChain agent) sends a request or message to the AgentBridge gateway. This message is in the agent's native format (e.g., a specific LangChain tool call structure).
-2. **Adaptation (Inbound):** The request is routed to the appropriate adapter (e.g., `LangChainAdapter`). The adapter uses its internal logic, leveraging the **Message Translation Engine**, to parse the native structure. It then performs **AST transformation** and schema mapping to convert the message into the **Canonical Message** format defined in `canonical_message.py`.
-3. **Routing & Coordination (Internal):** The Canonical Message is passed through the gateway's routing logic. Here, distributed state coordination mechanisms (not explicitly detailed in the modules but implied by the goal) determine the correct target agent or service.
-4. **Adaptation (Outbound):** The Canonical Message is passed to the target agent's adapter. This adapter performs the reverse process: it uses the **Message Translation Engine** to map the Canonical Message structure back into the target agent's required format (e.g., AutoGPT command structure).
-5. **Egress (Gateway $\rightarrow$ External Agent):** The translated, native message is sent out to the receiving agent.
-
-This flow ensures that the core business logic of the agents remains agnostic to the communication protocols of other agents, as all translation occurs transparently within the gateway layer.
+The package docstring mentions a `Gateway` class; the module `openclaw_gateway.gateway` does not exist, so `openclaw_gateway.Gateway` is `None`. There is no message translation engine, no abstract-syntax-tree transformation and no schema mapping tables. Several tests in `tests/` call methods that the current classes do not have (for example `get_or_create_context`); see [Contributing](contributing.md).

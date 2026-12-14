@@ -1,6 +1,6 @@
 site_name: AgentBridge
 site_url: https://automate-capture.github.io/agent-bridge/
-site_description: "Autonomous gateway for dynamic protocol adaptation and semantic routing between AI agents."
+site_description: "Converts messages between AI agent frameworks (LangChain, AutoGPT, event streams) through one canonical format."
 site_author: Andrew Young
 repo_url: https://github.com/Automate-Capture/agent-bridge
 repo_name: Automate-Capture/agent-bridge

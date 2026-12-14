@@ -16,6 +16,8 @@ pip install -e ".[dev]"
 pytest tests/
 ```
 
+With the `dev` extra installed, 11 tests fail and 477 pass (measured December 2026). Seven of the failures call methods the current classes do not have (for example `ConversationContextManager.get_or_create_context`), three expect behaviour the adapters and `ProtocolAdapter` do not implement, and one asserts that `pyproject.toml` uses setuptools while it uses hatchling. Fixing or removing these tests is open work.
+
 ## Code Style
 
 - Follow PEP 8 conventions

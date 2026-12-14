@@ -1,157 +1,100 @@
-# AgentBridge API Reference
+# API Reference
 
-AgentBridge is a production-grade autonomous agent gateway system designed to enable dynamic protocol adaptation and semantic message routing between heterogeneous AI agent architectures. It facilitates distributed state coordination and robust failure recovery.
+All names below are in the `openclaw_gateway` package. Signatures are taken from the source.
 
----
+## `canonical_message`
 
-## Core Modules
+### `CanonicalMessage`
 
-### `openclaw_gateway.canonical_message`
+A Pydantic model. Timestamps are Unix floats, written as ISO-8601 strings in JSON.
 
-This module defines the standardized, canonical message format used across the entire AgentBridge system, ensuring interoperability between different agent protocols.
+| Field | Type | Meaning |
+| :--- | :--- | :--- |
+| `message_id` | `str` | UUID version 4; anything else is rejected |
+| `source_agent_id` | `str` | the agent that sent the message |
+| `conversation_id` | `str` | conversation identifier |
+| `message_type` | `"request"`, `"response"` or `"state_update"` | |
+| `intent` | `"analyze"`, `"delegate"` or `"stream_result"` | |
+| `payload` | `dict` | required keys depend on the intent |
+| `metadata` | `dict` | `protocol_source`, `conversation_chain` and `vector_clock` are filled in if missing |
+| `timestamp_utc` | `float` | defaults to the current time |
 
-**Key Classes/Functions:**
+Required payload keys: `analyze` needs `document_id`, `format`, `size`; `delegate` needs `target_agent`, `task_description`, `deadline`; `stream_result` needs `chunk_index`, `total_chunks`, `data`. A payload missing one fails validation.
 
-*   **`CanonicalMessage` (Class)**
-    *   **Signature:** `CanonicalMessage(sender_id: str, recipient_id: str, message_type: str, payload: dict, metadata: dict = None)`
-    *   **Description:** Represents the standardized message structure. It encapsulates all necessary information (sender, recipient, type, and content) in a format agnostic to the underlying agent implementation.
-    *   **Example Usage:**
-        ```python
-        from openclaw_gateway.canonical_message import CanonicalMessage
-        msg = CanonicalMessage(
-            sender_id="AgentA",
-            recipient_id="AgentB",
-            message_type="TOOL_CALL",
-            payload={"tool_name": "search", "args": {"query": "latest news"}},
-            metadata={"timestamp": "2023-10-27T10:00:00Z"}
-        )
-        ```
+## `adapters`
 
-### `openclaw_gateway.errors`
+### `ProtocolAdapter` (`adapters.base`)
 
-This module centralizes custom exceptions used throughout the gateway for standardized error handling, particularly during protocol translation and routing failures.
+Abstract base class. `ProtocolAdapter(agent_id: str, protocol_name: str)`; both must be non-empty or `ValueError` is raised. Subclasses implement:
 
-**Key Classes/Functions:**
+- `async ingest(raw_message: bytes) -> CanonicalMessage`
+- `async egress(canonical: CanonicalMessage) -> bytes`
 
-*   **`GatewayError` (Base Exception)**
-    *   **Signature:** `class GatewayError(Exception): ...`
-    *   **Description:** The base exception class for all AgentBridge operational errors.
-    *   **Example Usage:**
-        ```python
-        try:
-            # ... gateway operation ...
-        except GatewayError as e:
-            print(f"A gateway-specific error occurred: {e}")
-        ```
-*   **`ProtocolMismatchError` (Exception)**
-    *   **Signature:** `class ProtocolMismatchError(GatewayError): ...`
-    *   **Description:** Raised when a message cannot be successfully translated between the source and target agent protocols.
-    *   **Example Usage:**
-        ```python
-        raise ProtocolMismatchError("Cannot map LangChain ToolCall to AutoGPT Command structure.")
-        ```
+Properties: `agent_id`, `protocol_name`.
 
-### `openclaw_gateway.adapters.base`
+```python
+from openclaw_gateway.adapters.base import ProtocolAdapter
+from openclaw_gateway.canonical_message import CanonicalMessage
 
-This module defines the abstract interface that all specific protocol adapters must implement. This enforces a contract for message translation and interaction with heterogeneous agent systems.
 
-**Key Classes/Functions:**
+class CustomAdapter(ProtocolAdapter):
+    async def ingest(self, raw_message: bytes) -> CanonicalMessage:
+        ...  # parse your agent's native format
 
-*   **`BaseAdapter` (Abstract Class)**
-    *   **Signature:** `class BaseAdapter(ABC): ...`
-    *   **Description:** Defines the required methods for any protocol adapter: `to_canonical`, `from_canonical`, and potentially `send_message`.
-    *   **Methods:**
-        *   `to_canonical(native_message: Any) -> CanonicalMessage`: Converts a native agent message format into the system's canonical format.
-        *   `from_canonical(canonical_message: CanonicalMessage) -> Any`: Converts a canonical message back into the format expected by the specific agent.
-    *   **Example Usage (Conceptual):**
-        ```python
-        from openclaw_gateway.adapters.base import BaseAdapter
-        class MyCustomAdapter(BaseAdapter):
-            def to_canonical(self, native_msg):
-                # Implementation to map native_msg to CanonicalMessage
-                pass
-        ```
+    async def egress(self, canonical: CanonicalMessage) -> bytes:
+        ...  # write your agent's native format
 
-### `openclaw_gateway.adapters.langchain`
 
-This module provides the concrete implementation for interfacing with agents utilizing the LangChain framework. It handles the translation between LangChain-specific structures (e.g., `ToolCall` objects) and the canonical format.
+adapter = CustomAdapter(agent_id="my_agent", protocol_name="custom")
+```
 
-**Key Classes/Functions:**
+### `LangChainAdapter`, `AutoGPTAdapter`, `EventStreamAdapter`
 
-*   **`LangChainAdapter` (Class)**
-    *   **Signature:** `LangChainAdapter(config: dict)`
-    *   **Description:** Implements `BaseAdapter` specifically for LangChain agents. It manages the mapping logic for LangChain's internal message structures.
-    *   **Methods:**
-        *   `to_canonical(langchain_message: dict) -> CanonicalMessage`: Converts a LangChain message structure into `CanonicalMessage`.
-        *   `from_canonical(canonical_message: CanonicalMessage) -> dict`: Converts a `CanonicalMessage` into a format consumable by a LangChain agent.
-    *   **Example Usage:**
-        ```python
-        from openclaw_gateway.adapters.langchain import LangChainAdapter
-        adapter = LangChainAdapter(config={"api_key": "..."})
-        # Assume 'lc_tool_call' is a structure from a LangChain agent
-        canonical = adapter.to_canonical(lc_tool_call)
-        ```
+Each takes `agent_id` (default `"langchain_agent"`, `"autogpt_agent"`, `"event_stream_agent"`) and implements `ingest` and `egress`.
 
-### `openclaw_gateway.adapters` (General)
+| Adapter | Reads | Intent it produces |
+| :--- | :--- | :--- |
+| `LangChainAdapter` | `{"tool_calls": [{"id", "function", "arguments"}]}` | from the function name |
+| `AutoGPTAdapter` | `{"task": {"id", "description", "subtasks"}}` | from the task shape |
+| `EventStreamAdapter` | `{"event", "chunk_index", "total_chunks", "data"}` | `stream_result` |
 
-This directory houses various specialized adapters (e.g., `AutoGPTAdapter`, `VectorContextAdapter`) that implement the `BaseAdapter` interface for different agent architectures.
+Input that does not parse or lacks a required field raises `ValueError`.
 
-**Key Classes/Functions:**
+## `router`
 
-*   **`AutoGPTAdapter` (Conceptual Class)**
-    *   **Signature:** `AutoGPTAdapter(config: dict)`
-    *   **Description:** Adapts messages between the AgentBridge canonical format and the specific command structures used by AutoGPT-like agents.
-    *   **Example Usage:**
-        ```python
-        from openclaw_gateway.adapters.auto_gpt import AutoGPTAdapter
-        adapter = AutoGPTAdapter()
-        # ... use adapter methods ...
-        ```
+- `RouteConfig(primary_agent, fallback_agents=[], protocol="langchain", timeout_ms=30000)`
+- `RouteResult`: `primary`, `fallbacks`, `protocol`, `timeout_ms`, `conversation_id`, and `next_fallback(failed_agent) -> Optional[str]`.
+- `ConversationRouter(context_manager=None)`:
+    - `register_route(conversation_id, primary_agent, fallback_agents, protocol="langchain", timeout_ms=30000)`
+    - `get_route(conversation_id, intent) -> RouteResult`: a dictionary lookup; `ValueError` for an unknown conversation. The intent is not used to choose the route.
+    - `check_cycle(conversation_id, from_agent, to_agent) -> bool`: whether adding the delegation would create a cycle (Tarjan's strongly connected components).
+    - `add_delegation(conversation_id, from_agent, to_agent)` and `topological_sort()`.
 
-### `openclaw_gateway.MessageTranslationEngine` (Conceptual/Core Logic)
+## Helper modules
 
-This module is the heart of the semantic routing and protocol adaptation. It utilizes AST transformation and bidirectional schema mapping tables to ensure accurate message conversion.
+| Class | Module | Methods |
+| :--- | :--- | :--- |
+| `ProtocolNegotiationManager`, `AgentCapabilities(agent_id, supported_protocols)` | `negotiation` | `register_capabilities`, `select_protocol(source_agent_id, target_agent_id, preferred_protocol=None) -> str`, `get_compatibility_score` |
+| `SemanticContextPreserver` | `semantic_preserver` | `validate(original, transformed) -> bool`, `compute_confidence`, `extract_intent` |
+| `DeduplicationTracker` | `deduplication` | `is_duplicate`, `mark_processed`, `get_processed_count`, `clear_conversation`, `recover_from_wal` |
+| `StateCoordinator(wal_path=...)` | `state_coordinator` | `set(conversation_id, key, value, agent_id, vector_clock=None)`, `get`, `get_vector_clock`, `subscribe`, `recover_from_wal` |
+| `ConversationContextManager(max_conversations=1000, wal_path=...)` | `context_manager` | `create_context`, `get_context`, `add_to_chain`, `remove_from_chain`, `update_status`, `update_state_snapshot`, `recover_from_wal` |
+| `WAL(wal_path=...)` | `wal` | `write`, `read_all`, `clear`, `get_entries_for_component` |
 
-**Key Classes/Functions:**
+The default `wal_path` is `/var/lib/openclaw/gateway.wal`; pass a path you can write to.
 
-*   **`MessageTranslationEngine` (Class)**
-    *   **Signature:** `MessageTranslationEngine(schema_map: dict, ast_transformer: ASTTransformer)`
-    *   **Description:** Manages the translation pipeline. It uses pre-defined bidirectional schema maps to guide AST transformations, converting complex, agent-specific message structures (like LangChain tool calls or vector context queries) into the canonical format and vice-versa.
-    *   **Methods:**
-        *   `translate_to_canonical(native_message: Any, source_adapter: BaseAdapter) -> CanonicalMessage`: Performs the translation from any native format to the standard.
-        *   `translate_from_canonical(canonical_message: CanonicalMessage, target_adapter: BaseAdapter) -> Any`: Performs the translation from the standard format to the target agent's native format.
-    *   **Example Usage:**
-        ```python
-        from openclaw_gateway.MessageTranslationEngine import MessageTranslationEngine
-        # Assume schema_map and transformer are initialized
-        engine = MessageTranslationEngine(schema_map, transformer)
+## `errors`
 
-        # Translate a complex LangChain structure to canonical
-        canonical_msg = engine.translate_to_canonical(lc_input, langchain_adapter)
+`OpenclawError` is the base class. Subclasses: `AdapterError`, `RoutingError`, `CycleDetectedError` (a `RoutingError`), `TimeoutError`, `ValidationError`, `DuplicateMessageError`. The classes are defined and exported, but no module in the package raises them yet.
 
-        # Translate canonical back to AutoGPT format
-        auto_gpt_msg = engine.translate_from_canonical(canonical_msg, auto_gpt_adapter)
-        ```
+## `cli`
 
-### `openclaw_gateway.cli`
+The `openclaw-gateway` command (a Typer app, `openclaw_gateway.cli:app`).
 
-This module provides the command-line interface for interacting with the gateway, useful for testing, debugging, and running simple routing tasks without a full service deployment.
-
-**Key Classes/Functions:**
-
-*   **`run_gateway_cli` (Function)**
-    *   **Signature:** `run_gateway_cli(args: list)`
-    *   **Description:** Entry point for the command-line interface. Allows users to simulate message routing, check adapter compatibility, or run diagnostic tests.
-    *   **Example Usage:**
-        ```bash
-        # Example CLI invocation
-        python -m openclaw_gateway.cli --route AgentA --target AgentB --message '{"type": "PING"}'
-        ```
-
----
-
-## System Overview Diagram (Conceptual Flow)
-
-1.  **Agent $\rightarrow$ Gateway:** Agent sends native message $\rightarrow$ **Adapter** (`to_canonical`) $\rightarrow$ **`CanonicalMessage`**.
-2.  **Gateway Core:** **`MessageTranslationEngine`** routes the `CanonicalMessage` based on routing rules.
-3.  **Gateway $\rightarrow$ Agent:** **`CanonicalMessage`** $\rightarrow$ **`MessageTranslationEngine`** (`translate_from_canonical`) $\rightarrow$ **Adapter** (`from_canonical`) $\rightarrow$ Native Message $\rightarrow$ Agent.
+| Command | Behaviour |
+| :--- | :--- |
+| `version` (also `--version`) | prints `openclaw-gateway 0.1.0` |
+| `register --agent-id --protocol --endpoint` | prints one line; `TODO` in the code |
+| `start [--port] [--config] [--log-level]` | prints one line; `TODO` in the code |
+| `status --conversation-id` | prints one line; `TODO` in the code |
+| `submit --workflow-file [--gateway-url]` | prints one line; `TODO` in the code |
